@@ -1873,7 +1873,7 @@ body {
 }
 
 .gallery {
-  display: flex;
+  display:flex;
   flex-wrap: wrap;
   justify-content: center;
   margin: -30px;
@@ -1881,10 +1881,11 @@ body {
   top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
+  
 }
 
 .gallery-item {
-  margin: 30px;
+  margin: 20px;
   width: calc(33.33% - 60px);
   position: relative;
   overflow: hidden;
@@ -1894,20 +1895,62 @@ body {
 .gallery-item img {
   display: block;
   width: 100%;
-  height: auto;
+  height:auto;
   transition: transform 0.3s ease;
 }
-
+@media screen and (max-width: 768px) {
+  .gallery-item {
+    width: calc(50% - 40px);
+    margin: 20px;
+  }
+  
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+  }
+}
 .gallery-item:hover img {
-  transform: scale(1.2);
+  transform: scale(1.1);
 }
 
-.gallery-item img {
-  display: block;
+.gallery-item-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  height: auto;
-  object-fit: cover;
-  margin: 0;
-  padding: 0;
-  border-radius: 5px;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-item-caption {
+  opacity: 1;
+
+}
+.caption {
+  font-family: 'Montserrat', sans-serif;
+  animation: slideUp 0.5s ease;
+  text-align: center;
+  padding: 5%;
+  
+
+}
+
+.caption:hover {
+  color: #FFC107;
+  cursor: pointer;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
