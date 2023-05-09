@@ -1366,10 +1366,13 @@ body {
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat
+  
 }
 
 .contact--lockup {
-  position: relative;
+  position: fixed;
+  top: auto;
+  bottom: auto;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1385,8 +1388,10 @@ body {
   -webkit-justify-content: flex-end;
   -ms-flex-pack: end;
   justify-content: flex-end;
-  margin: 0 auto
-  overflow:auto
+  margin: auto;
+  
+
+
 }
 
 @media (max-width: 1180px) {
@@ -1879,7 +1884,7 @@ body {
   justify-content: center;
   margin: -30px;
   position: absolute;
-  top: 60%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   
