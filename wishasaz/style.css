@@ -42,15 +42,20 @@ span{
 	}
 
 
-.visible-keyboard {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr); /* Adjust the number of columns as needed */
-  gap: 5px; /* Adjust the gap between keys as needed */
-  justify-content: center;
-  align-items: center;
-  margin-top: 10px;
-  max-width: 500px;
-}
+	.visible-keyboard {
+		display: grid;
+		grid-template-columns: repeat(8, 1fr); /* Adjust the number of columns as needed */
+		gap: 5px; /* Adjust the gap between keys as needed */
+		justify-items: center; /* Center the items within each column */
+		align-items: center;
+		margin-top: 10px;
+		max-width: 500px;
+		margin-left: auto;
+		margin-right: auto;
+	  }
+	  
+	
+
 
 .visible-keyboard button {
 	font-family: 'rudawregular2';
