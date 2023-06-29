@@ -95,7 +95,7 @@ let currentRow = 0;
 let currentTile = 0;
 let isGameOver = false;
 let isGameWon = false;
-let keyboardInput = false;
+let keyboardInput = true;
 let rowDone = true;
 
 guessRow.forEach((guessRow, guessRowIndex) => {
