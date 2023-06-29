@@ -383,8 +383,17 @@ function showTip() {
     triggerHapticFeedback();
 
     if (currentRow >= 3) {
-        tipsy.textContent = (currentRow === 3) ? word.slice(0, 2) : (currentRow === 4) ? word.slice(0, 3) : word;
-        tip.style.display = 'block';
+        if (currentRow === 2) {
+            tipsy.textContent = word.slice(0, 1) + "*".repeat(word.length - 1);
+          } else if (currentRow === 3) {
+            tipsy.textContent = word.slice(0, 2) + "*".repeat(word.length - 2);
+          } else if (currentRow === 4) {
+            tipsy.textContent = word.slice(0, 3) + "*".repeat(word.length - 3);
+          } else if (currentRow === 5) {
+            tipsy.textContent = word.slice(0, 4) + "*".repeat(word.length - 4);
+          } else  {
+            tipsy.textContent = word;
+          }        tip.style.display = 'block';
         myDiv.classList.add('disabled-div');
         tip.style.pointerEvents = 'all';
         tip.append(tipsy);
