@@ -605,18 +605,6 @@ header h1 {
 	pointer-events: none
 }
 
-@media (max-width: 700px) {
-.keyswitch,
- .switch {
-	display:none;
-
-	
-
-
-
-
-}
-}
 .switch {
   position: relative;
   display: inline-block;
@@ -688,6 +676,11 @@ input:checked + .slider:before {
   margin-left: 10px; /* Adjust the value as needed */
 }
 
+@media (max-width: 700px) {
+	.keyswitch {
+		display:none;
+	}
+	}
 .wrap {
   display: flex;
   justify-content: space-evenly;
