@@ -374,20 +374,23 @@ function hideAbout() {
 const tipsy = document.createElement('p');
 
 function showTip() {
-    triggerHapticFeedback()
+    triggerHapticFeedback();
+
     if (currentRow >= 3) {
-        tipsy.textContent = word;
+        tipsy.textContent = (currentRow === 3) ? word.slice(0, 2) : (currentRow === 4) ? word.slice(0, 3) : word;
         tip.style.display = 'block';
         myDiv.classList.add('disabled-div');
         tip.style.pointerEvents = 'all';
         tip.append(tipsy);
     } else {
-        tipsy.textContent = 'Your specific text here';
+        tipsy.textContent = 'لەدوای سێ هەوڵدان، دەتوانی بیرۆکەیەک لەسەر وشەکە وەربکری چەند پیتێکی یەکەمی وشەکە دەبینیت بەپێی ژمارەی هەوڵدانەکەانت';
         tip.style.display = 'block';
         myDiv.classList.add('disabled-div');
         tip.style.pointerEvents = 'all';
-
+        tip.append(tipsy);
     }
+}
+
 
 
 
