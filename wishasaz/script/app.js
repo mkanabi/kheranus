@@ -435,8 +435,7 @@ const about = document.querySelector('.about');
 const popup = document.querySelector('.popup');
 const toggleButton = document.getElementById('toggleButton');
 const tip = document.querySelector('.tip');
-const login = document.querySelector('.loginbox');
-const reg = document.querySelector('.reg-box');
+
 
 
 
