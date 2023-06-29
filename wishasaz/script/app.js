@@ -178,6 +178,7 @@ document.addEventListener('keydown', handleKeyPress);
 
 
 const deleteLetter = () => {
+    triggerHapticFeedback();
 
     if (isGameOver) {
         return; // Exit the function if the game is over
