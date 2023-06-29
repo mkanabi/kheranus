@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ku">
+  <head>
+    <title>وشەساز</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body id="body" class="disabled-div">
+    <header class="header">
+      <div class="dropdown">
+        <span>&#9776;</span>
+        <div class="dropdown-content">
+          <button onclick="showAbout()">دەربارە</button>
+          <button onclick="showPopup()">یارمەتی</button>
+        </div>
+      </div>
+      <h1 id="title">وشەساز</h1>
+    </header>
+
+    <div class="game">
+      <div class="popup">
+        <ul>
+          <h1>چۆنیه‌تی یاری کردن</h1>
+          <h2>وشە
+
+ نهێنییەکە بدۆزەوە بە ٦ هەڵهێنان</h2>
+          <li>هەر هەڵهێنانێک پێویستە وشەیەکی ٥ پیتە بێت.</li>
+          <li>ڕەنگی وشەکان دەگؤڕیت بەپێی بوونی پیتەکان لە وشە نهێنییەکە</li>
+          <h3>نموونەکان:</h3>
+          <img src="img/1.png" alt="Image Description" class="img">
+          <li>لە وشەی "پشمین" پیتی "پ" پیتێکی ڕاستە و لەشوێنی ڕاستە</li>
+          <img src="img/2.png" alt="Image Description" class="img">
+          <li>لە وشەی "ئاشتی" پیتی "ا" لە وشەی نهێنیدا بوونی هەیە بەڵام شوێنی هەڵەیە</li>
+          <img src="img/3.png" alt="Image Description" class="img">
+          <li>هیج کام لە پیتەکانی وشە نهێنییەکە لە وشەی "ئەژنۆ"دا نییە</li>
+          
+          <button class="btn" type="button" onclick="hidePopup()">
+            <strong>دەسپێبکە</strong>
+            <div id="container-stars">
+              <div id="stars"></div>
+            </div>
+          
+            <div id="glow">
+              <div class="circle"></div>
+              <div class="circle"></div>
+            </div>
+          </button>
+        </ul>
+      </div>
+
+
+      
+      <div class="about">
+        <a onclick="hideAbout()" class="closebtn">&times;</a>
+        <p><h2>یاری وشەساز</h2>ئەم یاریە وەرگیراوە لە یاری بەناوبانگی "Wordle"، خراوەتە سەر زمانی شیرینی کوردی، بەرهەم هێنانی ئەم یارییە تەواو کارێکی ئاڵۆز بوو سەرەڕای سانایی بەرنامەسازییەکەی بەڵام  سازکردنی فەرهەنگێکی کوردی پێنج وشەیی و کۆکردنەوەی زانیارییەکانی کاتێکی زۆری خایاند، لەبەر ئەو
+
+ە لە ئەگەری هەبوونی هەر خەوشێک  داوای لێبووردن دەکەین.</p>
+      </div>
+      <div class="tip">
+        <span class="close" onclick="hideTip()">x</span>
+        <h2>وشەی ئەمڕۆ</h2>
+      </div>
+      <div class="tile"></div>
+      <div class="message"></div>
+      <div class="cont">
+        <button class="na1" id="bs" onclick="deleteLetter()">کشانەوە</button>
+        <button class="na3" id="en" onclick="showTip()">&#128161</button>
+        <button class="na2" id="en"  onclick="checkRow()">بڕۆ</button>
+      </div>
+      <div class="keyswitch">
+        <label class="switch">
+          <input type="checkbox" id="toggleButton">
+          <span class="slider round"></span>
+        </label>
+        <h3 class="text">تەختەکلیلی سەر ڕوونما</h3>
+      </div>
+
+      <div class="visible-keyboard" id="key"></div>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+      <script src="script/app.js"></script>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    </body>
+</html>
