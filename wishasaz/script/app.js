@@ -374,8 +374,8 @@ const tipsy = document.createElement('p');
 
 function showTip() {
     triggerHapticFeedback()
-    if (currentRow >= 2) {
-        tipsy.textContent = details;
+    if (currentRow >= 3) {
+        tipsy.textContent = word;
         tip.style.display = 'block';
         myDiv.classList.add('disabled-div');
         tip.style.pointerEvents = 'all';
@@ -433,10 +433,6 @@ toggleButton.addEventListener('click', function() {
     }
 });
 
-bs.addEventListener('click', function() {
-    triggerHapticFeedback();
-    deleteLetter()
-});
 
 
 const createWinnerDiv = (rowNumber) => {
