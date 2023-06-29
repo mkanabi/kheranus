@@ -229,7 +229,7 @@ const checkRow = async() => {
             } else if (currentRow <= 5) {
                 flipTile()
                 console.log('game won')
-                showMessage('یارییەکە کۆتایی هات')
+                showMessage('یارییەکە کۆتایی هات وشەکە بریتی بوو لە ' + word)
                 game.classList.add('disabled-div');
             }
 
@@ -383,13 +383,14 @@ function showTip() {
         tip.style.pointerEvents = 'all';
         tip.append(tipsy);
     } else {
-        tipsy.textContent = 'لەدوای سێ هەوڵدان، دەتوانی بیرۆکەیەک لەسەر وشەکە وەربکری چەند پیتێکی یەکەمی وشەکە دەبینیت بەپێی ژمارەی هەوڵدانەکەانت';
+        tipsy.textContent = 'لەدوای سێ هەوڵدان، دەتوانی بیرۆکەیەک لەسەر وشەکە وەربگری چەند پیتێکی یەکەمی وشەکە دەبینیت بەپێی ژمارەی هەوڵدانەکانت';
         tip.style.display = 'block';
         myDiv.classList.add('disabled-div');
         tip.style.pointerEvents = 'all';
         tip.append(tipsy);
+
     }
-}
+
 
 
 
