@@ -1,10 +1,10 @@
-const tileDisplay = document.querySelector('.tile')
-const keyboard = document.getElementById('key')
-const bs = document.getElementById('bs')
-const en = document.getElementById('en')
-const messageDisplay = document.querySelector('.message')
-const messageDisplay2 = document.querySelector('.remessage')
-const game = document.querySelector('.game')
+const tileDisplay = document.querySelector('.tile');
+const keyboard = document.getElementById('key');
+const bs = document.getElementById('bs');
+const en = document.getElementById('en');
+const messageDisplay = document.querySelector('.message');
+const messageDisplay2 = document.querySelector('.remessage');
+const game = document.querySelector('.game');
 
 
 
