@@ -72,24 +72,46 @@ span{
 	font-size: 20px;
 	flex-basis: 10%; /* Adjust the width based on the number of buttons you want per row */
 }
-@media (max-width: 600px) {
+@media (max-width: 500px) {
 
 	.visible-keyboard {
+		align-items: center;
 		gap: 2px; /* Adjust the gap between keys as needed */
 		margin-bottom: 10px;
-		max-width: 100vh;
+		max-width: 100%;
 	  }
 	  
 	  .visible-keyboard button {
-		  width: auto; /* Keys will occupy the full width of each grid cell */
 		  height: 50px;
 		  border-radius: 5px;
 		  border: none;
 		  color: #ffffff;
 		  background-color: #002335;
 		  margin: 1px;
-		  font-size: 20px;
-		  width: 30px;
+		  font-size: 18px;
+		  width : 100%;
+		  flex-basis: 10%;
+
+
+}}
+@media (max-width: 350px) {
+
+	.visible-keyboard {
+		align-items: center;
+		gap: 2px; /* Adjust the gap between keys as needed */
+		margin-bottom: 10px;
+		max-width: 100%;
+	  }
+	  
+	  .visible-keyboard button {
+		  height: 40px;
+		  border-radius: 5px;
+		  border: none;
+		  color: #ffffff;
+		  background-color: #002335;
+		  margin: 1px;
+		  font-size: 15px;
+		  width : 80%;
 		  flex-basis: 10%;
 
 
@@ -434,7 +456,7 @@ span{
 	border-radius: 30px;
 	padding-bottom: 70px;
 	padding-right: 0px;
-	display: NONE;
+	display: ;
 	
   }
   

@@ -95,7 +95,7 @@ let currentRow = 0;
 let currentTile = 0;
 let isGameOver = false;
 let isGameWon = false;
-let keyboardInput = true;
+let keyboardInput = false;
 let rowDone = true;
 
 guessRow.forEach((guessRow, guessRowIndex) => {
@@ -119,13 +119,27 @@ keys.forEach(function(key) {
 	keyboard.append(buttonElement);
 });
 
+// Check if vibration is supported
 if ('vibrate' in navigator) {
-	// Function to trigger haptic feedback
-	function triggerHapticFeedback() {
-		// Vibrate for 100 milliseconds
-		navigator.vibrate(50);
-	}
+  // Function to trigger haptic feedback
+  function triggerHapticFeedback() {
+    // Vibrate for 100 milliseconds
+    navigator.vibrate(50);
+  }
+} else if ('TapticEngine' in window) {
+  // Function to trigger haptic feedback using TapticEngine API
+  function triggerHapticFeedback() {
+    window.TapticEngine.impact();
+  }
+} else {
+  // Fallback for devices that do not support haptic feedback
+  function triggerHapticFeedback() {
+    // Implement an alternative feedback mechanism, such as visual or auditory cues
+    // This can be a simple animation, a sound effect, or any other feedback method suitable for your application
+    console.log('Haptic feedback not supported on this device.');
+  }
 }
+
 
 const handleClick = (key) => {
 	triggerHapticFeedback();
@@ -337,6 +351,9 @@ const checkWordInDictionary = async (word) => {
 };
 
 
+window.onload = function() {
+	myDiv.classList.remove('disabled-div');
+};
 
 // Function to hide the pop-up
 document.addEventListener('DOMContentLoaded', function() {
