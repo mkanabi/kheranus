@@ -704,6 +704,31 @@ input:checked + .slider:before {
 	
 	padding-top: 2px
 }
+.playagain {
+	display: relative;
+	font-family: 'rudawregular2';
+	border: none;
+	background: white;
+	color: #ff0707;
+	font-size: 16px;
+	
+	padding: 5px 10%;
+	border-radius: 15px;
+}
+
+.playagain:hover {
+	background: #ff0707;
+	color: white;
+	transition: 0.2s
+}
+.playagain:active {
+	background: #ff0707;
+	color: white;
+	transition: 0.2s
+}
+
+
+
 .na1 {
 	font-family: 'rudawregular2';
 	border: 1px solid #616364;
@@ -799,15 +824,27 @@ input:checked + .slider:before {
 }
 
 
-#falling-text {
-	position: relative;
-	display: inline-block
-}
-.falling-letter {
-	position: absolute;
-	opacity: 0;
-	transform-origin: center center
-}
+.loser {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 90%;
+	max-width: 400px;
+	background-color: #a80024;
+	color: #FFFFFF;
+	opacity: 90%;
+	border: 1px solid black;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+	z-index: 9999;
+	text-align: center;
+	border-radius: 20px;
+	padding-bottom: 20px;
+}	
+
+
+
+
 
 .na1:active{
 background-color: #cb1111;

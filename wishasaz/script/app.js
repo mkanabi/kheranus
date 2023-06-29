@@ -192,11 +192,13 @@ const deleteLetter = () => {
     }
 }
 
+function disableKeyboardInput(event) {
+    event.preventDefault();
+  }
+  
+  // Add event listener to disable keyboard input
+
 const checkRow = async() => {
-    console.log('check row')
-    console.log(currentRow)
-    console.log(currentTile)
-    console.log(rowDone)
     if(rowDone  === true){
      rowDone = false
     triggerHapticFeedback()
@@ -229,8 +231,12 @@ const checkRow = async() => {
             } else if (currentRow <= 5) {
                 flipTile()
                 console.log('game won')
-                showMessage('یارییەکە کۆتایی هات وشەکە بریتی بوو لە ' + word)
-                game.classList.add('disabled-div');
+                const loserDiv = createLoserDiv();
+                document.body.appendChild(loserDiv);                game.classList.add('disabled-div');
+                keyboardInput = false;
+                document.addEventListener('keydown', disableKeyboardInput);
+
+              
             }
 
         } else {
@@ -456,6 +462,32 @@ const createWinnerDiv = (rowNumber) => {
     console.log('3');
     return div;
 };
+
+const createLoserDiv = (rowNumber) => {
+    console.log('create winner div');
+    const div = document.createElement('div');
+    div.classList.add('loser');
+    const closeButton = document.createElement('span');
+    div.appendChild(closeButton);
+
+    const header = document.createElement('h3');
+    header.textContent = 'یارییەکە کۆتایی هات وشەکە بریتی بوو لە ' + word;
+    div.appendChild(header);
+    const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button>';
+
+// Append the refresh button HTML to the div
+div.innerHTML += refreshButtonHtml;
+
+    return div;
+
+};
+
+
+function refreshPage() {
+    location.reload();
+  }
+
+
 const convertToKurdishWord = (number) => {
     const wordMap = {
         0: 'یەکەم',
