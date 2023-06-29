@@ -44,7 +44,7 @@ span{
 
 	.visible-keyboard {
 		display: grid;
-		grid-template-columns: repeat(8, 1fr); /* Adjust the number of columns as needed */
+		grid-template-columns: repeat(11, 1fr); /* Adjust the number of columns as needed */
 		gap: 5px; /* Adjust the gap between keys as needed */
 		justify-items: center; /* Center the items within each column */
 		align-items: center;
@@ -89,6 +89,7 @@ span{
 		  background-color: #002335;
 		  margin: 1px;
 		  font-size: 20px;
+		  width: 30px;
 		  flex-basis: 10%;
 
 
