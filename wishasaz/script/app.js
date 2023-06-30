@@ -582,3 +582,69 @@ const displaySuccessMessage = (msg) => {
 		isDisplayingMessage = false;
 	}, 3000);
 };
+
+function toggleDropdown(event) {
+    var dropdown = event.target.parentNode;
+    dropdown.classList.toggle("show");
+  }
+
+  // Close the dropdown when the user clicks outside of it
+  document.addEventListener("click", function(event) {
+    var dropdowns = document.getElementsByClassName("dropdown");
+    for (var i = 0; i < dropdowns.length; i++) {
+      var dropdown = dropdowns[i];
+      if (!dropdown.contains(event.target)) {
+        dropdown.classList.remove("show");
+      }
+    }
+  });
+
+  const fs = require('fs');
+
+// Function to get visitor's IP address
+function getIPAddress(callback) {
+  fetch("https://api.ipify.org?format=json")
+    .then(response => response.json())
+    .then(data => {
+      const ipAddress = data.ip;
+      callback(ipAddress);
+    })
+    .catch(error => {
+      console.log(error);
+      callback(null);
+    });
+}
+
+// Function to record visitor details
+function recordVisitorDetails() {
+  // Get visitor's IP address
+  getIPAddress(ipAddress => {
+    if (ipAddress) {
+      // Record IP address, timestamp, and duration
+      const timestamp = new Date();
+      const duration = (new Date() - window.performance.timing.navigationStart) / 1000;
+      const details = {
+        ipAddress,
+        timestamp: timestamp.toISOString(),
+        duration: Math.round(duration)
+      };
+      
+      // Convert details to a log entry
+      const logEntry = `${JSON.stringify(details)}\n`;
+      
+      // Append the log entry to visit.txt
+      fs.appendFile('visit.txt', logEntry, err => {
+        if (err) {
+          console.log("Error recording visitor details:", err);
+        } else {
+          console.log("Visitor details recorded successfully");
+        }
+      });
+    } else {
+      console.log("Unable to retrieve visitor's IP address");
+    }
+  });
+}
+
+// Call the recordVisitorDetails function when the page loads
+window.addEventListener("load", recordVisitorDetails);

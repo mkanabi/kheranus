@@ -384,12 +384,11 @@ color: #ffffff;
     order: 2;
     text-align: right;
   }
-
   .dropdown {
-    order: 0;
     position: relative;
-	margin-right: 20px;
-	font-size: 20px;
+    display: inline-block;
+	cursor: pointer;
+
   }
 
   .dropdown-content {
@@ -399,10 +398,12 @@ color: #ffffff;
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
     z-index: 1;
-    right: 0; /* Align the dropdown to the right */
+    right: 0;
+	cursor: pointer;
+
   }
 
-  .dropdown:hover .dropdown-content {
+  .dropdown.show .dropdown-content {
     display: block;
   }
 
@@ -410,14 +411,17 @@ color: #ffffff;
     display: block;
     width: 100%;
     padding: 10px;
-    text-align: right; /* Align the text to the right */
+    text-align: right;
     border: none;
     background: none;
-	background-color: #00111e;
-	font-family: 'rudawregular2';
-	direction: rtl;
-	color: #ffffff;
+    background-color: #00111e;
+    font-family: 'rudawregular2';
+    direction: rtl;
+    color: #ffffff;
     cursor: pointer;
+
+  }
+
   }
 
 .nav__links{
@@ -708,10 +712,9 @@ input:checked + .slider:before {
 	color: #fadb54;
 	transition: 0.2s
 }
-
 .winner {
 	position: fixed;
-	display: flex;
+	visibility: hidden; /* Initially hide the div */
 	flex-direction: column;
 	top: 50%;
 	left: 50%;
@@ -729,11 +732,26 @@ input:checked + .slider:before {
 	padding-bottom: 20px;
 	justify-content: center;
 	align-items: center;
+	animation: pop-up 0.5s forwards;
+	animation-delay: 2s;
 }
 
+@keyframes pop-up {
+	0% {
+		visibility: hidden; /* Initially hidden */
+		opacity: 0;
+		transform: translate(-50%, -55%) scale(0.8);
+	}
 
+	100% {
+		visibility: visible; /* Make the div visible at the end of the animation */
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
 .loser {
 	position: fixed;
+	visibility: hidden; /* Initially hide the div */
 	display: flex;
 	flex-direction: column;
 	top: 50%;
@@ -752,10 +770,23 @@ input:checked + .slider:before {
 	padding-bottom: 20px;
 	justify-content: center;
 	align-items: center;
-}	
+	animation: pop-up 0.5s forwards;
+	animation-delay: 1s;
+}
 
+@keyframes pop-up {
+	0% {
+		visibility: hidden; /* Initially hidden */
+		opacity: 0;
+		transform: translate(-50%, -55%) scale(0.8);
+	}
 
-
+	100% {
+		visibility: visible; /* Make the div visible at the end of the animation */
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
 
 
 .na1:active{
