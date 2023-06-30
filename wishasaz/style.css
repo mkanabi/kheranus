@@ -70,13 +70,13 @@ span{
 		}
 	}
 	.visible-keyboard button:hover {
-		background-color: #004c66; /* Adjust the hover background color as needed */
-	}
-	
-	.visible-keyboard button:active {
-		background-color: #0088cc; /* Adjust the active background color as needed */
-	}
-	
+	background-color: #004c66; /* Adjust the hover background color as needed */
+}
+
+.visible-keyboard button:active {
+	background-color: #0088cc; /* Adjust the active background color as needed */
+}
+
 
 
 
@@ -242,54 +242,7 @@ span{
 	text-align: center;
 	border-radius: 50px
 }
-.loginbox h1 {
-	font-family: 'rudawregular2';
-	text-align: center;
-	margin-bottom: 30px;
-	font-size: 25px
-}
-.loginbox input[type="text"],.loginbox input[type="password"] {
-	background-color: #001120;
-	width: 60%;
-	padding: 15px;
-	margin-bottom: 10px;
-	box-sizing: border-box;
-	border-radius: 25px;
-	font-family: 'rudawregular2';
-	border: none;
-	color: #FFFFFF
-}
-.loginbox button[type="submit"],.loginbox button {
-	padding-top: 20%;
-	font-family: 'rudawregular2';
-	margin-top: 2%;
-	width: 60%;
-	
-	padding: 10px;
-	background-color: #122c5e;
-	color: #FFFFFF;
-	border: none;
-	border-radius: 25px;
-	cursor: pointer;
-	border-radius: 25px;
-	transition: 0.3s ease-in-out
-}
-.loginbox button[type="submit"]:hover {
-	background-color: #ffffff;
-	color: #122c5e
-}
-.loginbox button: hover {
-	background-color: #ffffff;
-	color: #00363f
-}
-.loginbox button[type="submit"]: active {
-	background-color: #ffffff;
-	color: #122c5e
-}
-.loginbox button: active {
-	background-color: #ffffff;
-	color: #00363f
-}
+
 .closebtn{
 	position: absolute;
 	top: 15px;
@@ -299,80 +252,10 @@ span{
 	cursor: pointer
 }
 .closebtn: hover{
-	color: #0044c2
+	color: #0044c2;
 }
 
-.reg-box {
-	font-family: 'rudawregular2';
-	position: fixed;
-	display: none;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	width: 90%;
-	
-	max-width: 400px;
-	padding-bottom: 50px;
-	background-color: #00192c;
-	color: #FFFFFF;
-	opacity: 99%;
-	border: 1px solid black;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-	z-index: 9999;
-	text-align: center;
-	border-radius: 50px
-}
-.reg-box h1 {
-	font-family: 'rudawregular2';
-	text-align: center;
-	margin-bottom: 30px;
-	font-size: 25px
-}
-.reg-box input[type="text"],.reg-box input[type="password"] {
-	background-color: #001120;
-	width: 60%;
-	padding: 15px;
-	margin-bottom: 10px;
-	box-sizing: border-box;
-	border-radius: 25px;
-	font-family: 'rudawregular2';
-	border: none;
-	color: #FFFFFF
-}
-.reg-box button[type="submit"],.reg-box button {
-	padding-top: 20%;
-	font-family: 'rudawregular2';
-	margin-top: 2%;
-	width: 60%;
-	
-	padding: 10px;
-	background-color: #122c5e;
-	color: #FFFFFF;
-	border: none;
-	border-radius: 25px;
-	cursor: pointer;
-	border-radius: 25px;
-	transition: 0.3s ease-in-out
-}
-.reg-box button[type="submit"]: hover {
-	background-color: #ffffff;
-	color: #122c5e
-}
-.reg-box button: hover {
-	background-color: #ffffff;
-	color: #00363f
-}
-.reg-box button[type="submit"]: active {
-	background-color: #ffffff;
-	color: #122c5e
-}
-.reg-box button: active {
-	background-color: #ffffff;
-	color: #00363f
-}
-.closebtn: hover{
-	color: #0044c2
-}
+
 .tip {
 	display: none;
 	position: fixed;
@@ -466,7 +349,11 @@ span{
   #title {
     order: 2;
   }
-
+  #title img {
+	margin-top: 20px;
+    width: 100px; /* Adjust the desired width of the image */
+    height: auto; /
+  }
   .nav__links {
     display: none;
   }
@@ -686,7 +573,7 @@ input:checked + .slider:before {
 	background: white;
 	color: #ff0707;
 	font-size: 16px;
-	
+	width: 50%;
 	padding: 5px 10%;
 	border-radius: 15px;
 }
@@ -708,12 +595,13 @@ input:checked + .slider:before {
 	font-family: 'rudawregular2';
 	border: none;
 	background: white;
-	color: #00ad31ف;
+	color: #00ad31;
 	font-size: 16px;
-	
+	width: 50%;
 	padding: 5px 10%;
 	border-radius: 15px;
 }
+
 
 .playagain2:hover {
 	background: #00ad31;
@@ -725,6 +613,35 @@ input:checked + .slider:before {
 	color: white;
 	transition: 0.2s
 }
+
+
+.seemeaning {
+	display: relative;
+	font-family: 'rudawregular2';
+	border: none;
+	background: rgb(255, 255, 255);
+	color: #e0c021;
+	font-size: 16px;
+	width: 50%;
+	margin-top: 10px;
+	padding: 5px 10%;
+	border-radius: 15px;
+}
+
+.seemeaning:hover {
+	background: #e0c021;
+	color: white;
+	transition: 0.2s
+}
+
+.seemeaning:active {
+	background: #e0c021;
+	color: white;
+	transition: 0.2s
+}
+
+
+
 
 
 .na1 {
@@ -792,14 +709,14 @@ input:checked + .slider:before {
 	transition: 0.2s
 }
 
-
 .winner {
 	position: fixed;
+	display: flex;
+	flex-direction: column;
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
 	width: 90%;
-	
 	max-width: 400px;
 	background-color: #538d4e;
 	color: #FFFFFF;
@@ -810,11 +727,15 @@ input:checked + .slider:before {
 	text-align: center;
 	border-radius: 20px;
 	padding-bottom: 20px;
+	justify-content: center;
+	align-items: center;
 }
 
 
 .loser {
 	position: fixed;
+	display: flex;
+	flex-direction: column;
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
@@ -829,6 +750,8 @@ input:checked + .slider:before {
 	text-align: center;
 	border-radius: 20px;
 	padding-bottom: 20px;
+	justify-content: center;
+	align-items: center;
 }	
 
 
