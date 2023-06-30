@@ -648,35 +648,3 @@ function recordVisitorDetails() {
     }
   });
 }
-
-// Call the recordVisitorDetails function when the page loads
-window.addEventListener("load", recordVisitorDetails);
-
-
-var ambientAudio = document.getElementById("ambient-audio");
-var soundIcon = document.getElementById("sound-icon");
-var playButton = document.getElementById("play-button");
-
-// Set the initial volume
-ambientAudio.volume = 0.03; // Adjust the volume level (0.0 to 1.0)
-
-function playAudio() {
-  ambientAudio.play();
-  soundIcon.innerHTML = "&#x1F56A;"; // Unicode speaker icon when playing
-}
-
-function pauseAudio() {
-  ambientAudio.pause();
-  soundIcon.innerHTML = "&#128360; "; // Unicode mute icon when paused
-}
-
-function toggleAudio() {
-  if (ambientAudio.paused) {
-	playAudio();
-  } else {
-	pauseAudio();
-  }
-}
-
-// Play or pause the audio when the play button is clicked
-playButton.addEventListener("click", toggleAudio);
