@@ -963,5 +963,10 @@ font-size: 18px;
 
 
 
-
+		  #sound-icon{
+			margin-top: 3px;
+cursor: pointer;
+font-size:25px;
+color:#565e6b
+		  }
 

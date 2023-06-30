@@ -10,8 +10,10 @@
     <meta property="og:description" content="مەتەڵێکی زمانی کوردی کە بە هەڵهێنانی پیت بە پیت وشەی نهێنی دەدۆزیتەوە">
     <meta property="og:image" content="img/4.png">
     <meta property="og:url" content="https://kanabi.me/wishasaz/play.html">
-    
-    
+    <audio id="success-audio" src="audio/win.mp3"></audio>
+    <audio id="lose-audio" src="audio/lose.mp3"></audio>
+      <audio id="ambient-audio" src="audio/back.mp3" loop></audio>
+
     <link rel="icon" href="img/tit.png" type="image/x-icon">
 
 
@@ -25,6 +27,10 @@
           <button onclick="showPopup()">یارمەتی</button>
         </div>
       </div>
+      
+<div id="sound-icon"onclick="toggleAudio()">
+  &#128360;
+</div>
       <h1 id="title">
         <img src="img/logo.png" alt="Logo">
       </h1>

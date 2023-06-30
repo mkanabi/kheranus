@@ -245,6 +245,7 @@ const checkRow = async () => {
 					isGameWon = true;
 					const winnerDiv = createWinnerDiv(currentRow);
 					document.body.appendChild(winnerDiv);
+					playSuccessSound();
 				} else if (currentRow < 5) {
 					flipTile();
 					currentRow++;
@@ -257,6 +258,7 @@ const checkRow = async () => {
 					const loserDiv = createLoserDiv();
 					document.body.appendChild(loserDiv);
 					game.classList.add('disabled-div');
+					playLoseSound();
 					keyboardInput = false;
 					document.addEventListener('keydown', disableKeyboardInput);
 
@@ -355,6 +357,7 @@ const checkWordInDictionary = async (word) => {
 
 window.onload = function() {
 	myDiv.classList.remove('disabled-div');
+	
 };
 
 // Function to hide the pop-up
@@ -367,12 +370,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   
 function hidePopup() {
+	
 	keyboardInput = true;
 	triggerHapticFeedback()
 	console.log('hide popup')
 	document.getElementsByClassName('popup')[0].style.display = 'none';
 	myDiv.classList.remove('disabled-div');
-
+	playAudio();
 
 }
 window.addEventListener("scroll", function() {
@@ -599,7 +603,6 @@ function toggleDropdown(event) {
     }
   });
 
-  const fs = require('fs');
 
 // Function to get visitor's IP address
 function getIPAddress(callback) {
@@ -648,3 +651,32 @@ function recordVisitorDetails() {
 
 // Call the recordVisitorDetails function when the page loads
 window.addEventListener("load", recordVisitorDetails);
+
+
+var ambientAudio = document.getElementById("ambient-audio");
+var soundIcon = document.getElementById("sound-icon");
+var playButton = document.getElementById("play-button");
+
+// Set the initial volume
+ambientAudio.volume = 0.03; // Adjust the volume level (0.0 to 1.0)
+
+function playAudio() {
+  ambientAudio.play();
+  soundIcon.innerHTML = "&#x1F56A;"; // Unicode speaker icon when playing
+}
+
+function pauseAudio() {
+  ambientAudio.pause();
+  soundIcon.innerHTML = "&#128360; "; // Unicode mute icon when paused
+}
+
+function toggleAudio() {
+  if (ambientAudio.paused) {
+	playAudio();
+  } else {
+	pauseAudio();
+  }
+}
+
+// Play or pause the audio when the play button is clicked
+playButton.addEventListener("click", toggleAudio);
