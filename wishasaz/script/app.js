@@ -498,7 +498,12 @@ const createWinnerDiv = (rowNumber) => {
 	header.textContent = `پیرۆزە! توانیت بە ` + rowWord + ` هەڵهێنان براوە بیت! `;
 
 	div.appendChild(header);
-	console.log('3');
+	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain2">دووبارە یاری بکە</button>';
+
+	// Append the refresh button HTML to the div
+	div.innerHTML += refreshButtonHtml;
+
+
 	return div;
 };
 

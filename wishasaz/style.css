@@ -29,22 +29,12 @@ span{
 	max-width: 100%;
 	color: #ffffff;
 	box-sizing: border-box;
-	font-size: larger
-}@media (max-width: 600px) {
-
-	.visible-keyboard button:active {
-		color: #FFFFFF;
-	background-color: rgb(200, 108, 16);
-	box-shadow: #00111e;
-	text-shadow: #3a3a3c;
-	}
-	
-	}
+	font-size: larger}
 
 
 	.visible-keyboard {
 		display: grid;
-		grid-template-columns: repeat(11, 1fr); /* Adjust the number of columns as needed */
+		grid-template-columns: repeat(11, minmax(30px, 1fr)); /* Adjust the minimum and maximum width of keys for smaller screens */
 		gap: 5px; /* Adjust the gap between keys as needed */
 		justify-items: center; /* Center the items within each column */
 		align-items: center;
@@ -52,80 +42,43 @@ span{
 		max-width: 500px;
 		margin-left: auto;
 		margin-right: auto;
-	  }
-	  
+	}
+	
+	.visible-keyboard button {
+		font-family: 'rudawregular2';
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%; /* Keys will occupy the full width of each grid cell */
+		height: 40px;
+		border-radius: 5px;
+		border: none;
+		color: #ffffff;
+		background-color: #002335;
+		margin: 4px;
+		font-size: 20px;
+	}
+	
+	/* Media query for smaller screens */
+	@media screen and (max-width: 768px) {
+		.visible-keyboard {
+			grid-template-columns: repeat(11, minmax(15px, 1fr)); /* Adjust the minimum and maximum width of keys for smaller screens */
+		}
+		
+		.visible-keyboard button {
+			font-size: 15px; /* Adjust the font size for smaller screens */
+		}
+	}
+	.visible-keyboard button:hover {
+		background-color: #004c66; /* Adjust the hover background color as needed */
+	}
+	
+	.visible-keyboard button:active {
+		background-color: #0088cc; /* Adjust the active background color as needed */
+	}
 	
 
 
-.visible-keyboard button {
-	font-family: 'rudawregular2';
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 100%; /* Keys will occupy the full width of each grid cell */
-	height: 40px;
-	border-radius: 5px;
-	border: none;
-	color: #ffffff;
-	background-color: #002335;
-	margin: 4px;
-	font-size: 20px;
-	flex-basis: 10%; /* Adjust the width based on the number of buttons you want per row */
-}
-@media (max-width: 500px) {
-
-	.visible-keyboard {
-		align-items: center;
-		gap: 2px; /* Adjust the gap between keys as needed */
-		margin-bottom: 10px;
-		max-width: 100%;
-	  }
-	  
-	  .visible-keyboard button {
-		  height: 50px;
-		  border-radius: 5px;
-		  border: none;
-		  color: #ffffff;
-		  background-color: #002335;
-		  margin: 1px;
-		  font-size: 18px;
-		  width : 100%;
-		  flex-basis: 10%;
-
-
-}}
-@media (max-width: 450px) {
-
-	.visible-keyboard {
-		align-items: center;
-		gap: 2px; /* Adjust the gap between keys as needed */
-		margin-bottom: 10px;
-		max-width: 100%;
-	  }
-	  
-	  .visible-keyboard button {
-		  height: 40px;
-		  border-radius: 5px;
-		  border: none;
-		  color: #ffffff;
-		  background-color: #002335;
-		  margin: 1px;
-		  font-size: 15px;
-		  width : 80%;
-		  flex-basis: 10%;
-
-
-}}
-
-@media (min-width: 900px) {
-
-.visible-keyboard button:hover {
-	color: #FFFFFF;
-	background-color: rgb(200, 108, 16);
-	box-shadow: #00111e;
-	text-shadow: #3a3a3c;
-	transition: 0.2s;
-}}
 
 .tile {
     justify-content: space-between;
@@ -750,6 +703,29 @@ input:checked + .slider:before {
 }
 
 
+.playagain2 {
+	display: relative;
+	font-family: 'rudawregular2';
+	border: none;
+	background: white;
+	color: #00ad31ف;
+	font-size: 16px;
+	
+	padding: 5px 10%;
+	border-radius: 15px;
+}
+
+.playagain2:hover {
+	background: #00ad31;
+	color: white;
+	transition: 0.2s
+}
+.playagain2:active {
+	background: #00ad31;
+	color: white;
+	transition: 0.2s
+}
+
 
 .na1 {
 	font-family: 'rudawregular2';
@@ -832,17 +808,8 @@ input:checked + .slider:before {
 	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 	z-index: 9999;
 	text-align: center;
-	animation: fadeOut 1s ease-in-out 4s forwards;
-	border-radius: 20px
-}
-@keyframes fadeOut {
-	0% {
-	opacity: 1
-	}
-	100% {
-	opacity: 0;
-	display: none
-	}
+	border-radius: 20px;
+	padding-bottom: 20px;
 }
 
 
