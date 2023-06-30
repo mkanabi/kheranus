@@ -156,8 +156,7 @@ const handleClick = (key) => {
 
 }
 
-
-const validLetters = ['ا', 'ب', 'پ', 'ت', 'ج', 'چ', 'خ', 'د', 'ر', 'ڕ', 'ز', 'ژ', 'س', 'ش', 'غ', 'ف', 'ڤ', 'ق', 'ک', 'گ', 'ل', 'ڵ', 'م', 'ن', 'ه', 'و', 'ۆ', 'ی', 'ێ', 'ئ', 'ە'];
+const validLetters = ['ا', 'ب', 'پ', 'ت', 'ج', 'چ', 'خ', 'د', 'ر', 'ڕ', 'ز', 'ژ', 'س', 'ش', 'غ', 'ف', 'ڤ', 'ق', 'ک', 'گ', 'ل', 'ڵ', 'م', 'ن', 'ه', 'و', 'ۆ', 'ی', 'ێ', 'ئ', 'ە', 'ح', 'خ'];
 
 const addLetter = (key, isKeyboardInput = false) => {
 
@@ -167,14 +166,17 @@ const addLetter = (key, isKeyboardInput = false) => {
 	}
 	if (currentTile < 5 && currentRow < 6 && validLetters.includes(key)) {
 		const tile = document.getElementById('guessRow-' + currentRow + '-tile-' + currentTile);
-		tile.textContent = key;
+		if (key === 'ه') {
+			tile.textContent = 'هـ';
+		} else {
+			tile.textContent = key;
+		}
 		guessRow[currentRow][currentTile] = key;
 		tile.setAttribute('data', key);
 		currentTile++;
 		console.log('guessRow', guessRow);
-
-
 	}
+	
 };
 
 const handleKeyPress = (event) => {
@@ -503,10 +505,10 @@ const createWinnerDiv = (rowNumber) => {
 	const header = document.createElement('h3');
 	const rowWord = convertToKurdishWord(`${rowNumber}`);
 	console.log(rowWord);
-	header.textContent = `پیرۆزە! توانیت بە ` + rowWord + ` هەڵهێنان براوە بیت! `;
+	header.textContent = `پیرۆزە! توانیت بە ` + rowWord + ` هەڵهێنان براوە بیت! وشەکە بریتیی بوو لە ` + word + ` `;
 
 	div.appendChild(header);
-	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain2">دووبارە یاری بکە</button><button onclick="seeMeaning()" class="playagain2">مانای وشەکە ببینە</button>';
+	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain2">دووبارە یاری بکە</button> <button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
 
 	// Append the refresh button HTML to the div
 	div.innerHTML += refreshButtonHtml;
@@ -525,7 +527,7 @@ const createLoserDiv = (rowNumber) => {
 	const header = document.createElement('h3');
 	header.textContent = 'یارییەکە کۆتایی هات وشەکە بریتی بوو لە ' + word;
 	div.appendChild(header);
-	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button>';
+	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button><button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
 
 	// Append the refresh button HTML to the div
 	div.innerHTML += refreshButtonHtml;
