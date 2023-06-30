@@ -471,19 +471,27 @@ const tip = document.querySelector('.tip');
 let isKeyboardVisible = false;
 
 toggleButton.addEventListener('click', function() {
-	triggerHapticFeedback();
-	if (isKeyboardVisible) {
-		keyboard.style.display = 'none';
-		isKeyboardVisible = false;
-		keyboard.style.pointerEvents = 'auto';
-	} else {
-		keyboard.style.display = 'grid';
-		keyboard.style.pointerEvents = 'auto';
-		isKeyboardVisible = true;
-	}
+  triggerHapticFeedback();
+  if (toggleButton.checked) {
+    keyboard.style.display = 'grid';
+    keyboard.style.pointerEvents = 'auto';
+    isKeyboardVisible = true;
+  } else {
+    keyboard.style.display = 'none';
+    isKeyboardVisible = false;
+    keyboard.style.pointerEvents = 'none';
+  }
 });
-
-
+function seeMeaning() {
+	// Predefined variable
+  
+	// Construct the URL with the variable
+	var url = "https://lex.vejin.net/ck/search?t=" + encodeURIComponent(word);
+  
+	// Open the URL in a new tab
+	var newTab = window.open(url, "_blank");
+	newTab.focus();
+  }
 
 const createWinnerDiv = (rowNumber) => {
 	console.log('create winner div');
@@ -498,7 +506,7 @@ const createWinnerDiv = (rowNumber) => {
 	header.textContent = `پیرۆزە! توانیت بە ` + rowWord + ` هەڵهێنان براوە بیت! `;
 
 	div.appendChild(header);
-	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain2">دووبارە یاری بکە</button>';
+	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain2">دووبارە یاری بکە</button><button onclick="seeMeaning()" class="playagain2">مانای وشەکە ببینە</button>';
 
 	// Append the refresh button HTML to the div
 	div.innerHTML += refreshButtonHtml;
