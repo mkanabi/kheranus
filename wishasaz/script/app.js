@@ -309,6 +309,8 @@ function refreshPage() {
 					const winnerDiv = createWinnerDiv(currentRow);
 					document.body.appendChild(winnerDiv);
 					setTimeout(playSuccessSound, 200);
+					game.classList.add('disabled-div');
+					keyboardInput = false;
 				} else if (currentRow < 5) {
 					flipTile();
 					currentRow++;
@@ -322,7 +324,6 @@ function refreshPage() {
 					game.classList.add('disabled-div');
 					playLoseSound();
 					keyboardInput = false;
-					document.addEventListener('keydown', disableKeyboardInput);
 					setTimeout(playLoseSound, 1000);
 					backgroundMusic.pause();
 
@@ -391,9 +392,11 @@ const flipTile = () => {
 	guess.forEach((guess, index) => {
 		if (guess.letter == word[index]) {
 			guess.color = 'green';
+			greened=guess.letter;
 			checkWord = checkWord.replace(guess.letter, '');
+			
 		} else
-		if (checkWord.includes(guess.letter)) {
+		if (checkWord.includes(guess.letter)&&guess.letter==greened) {
 			guess.color = 'yellow';
 			checkWord = checkWord.replace(guess.letter, '');
 		}
@@ -401,6 +404,7 @@ const flipTile = () => {
 	});
 
 
+var greened = 0;
 
 	rowTiles.forEach((tile, index) => {
 		setTimeout(() => {
@@ -440,7 +444,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   
 function hidePopup() {
+	playAgainSound()
+setTimeout(() => {
 	playBackgroundMusic();
+}, 1000);	
 	keyboardInput = true;
 	triggerHapticFeedback()
 	console.log('hide popup')
@@ -485,6 +492,7 @@ function showTip() {
 	triggerHapticFeedback();
 
 	if (currentRow >= 3) {
+		playTipSound();
 		if (currentRow === 2) {
 			tipsy.textContent = word.slice(0, 1) + "*".repeat(word.length - 1);
 		} else if (currentRow === 3) {
@@ -501,6 +509,7 @@ function showTip() {
 		tip.style.pointerEvents = 'all';
 		tip.append(tipsy);
 	} else {
+		playNoTipSound();
 		tipsy.textContent = 'لەدوای سێ هەوڵدان، دەتوانی بیرۆکەیەک لەسەر وشەکە وەربگری چەند پیتێکی یەکەمی وشەکە دەبینیت بەپێی ژمارەی هەوڵدانەکانت';
 		tip.style.display = 'block';
 		myDiv.classList.add('disabled-div');
@@ -611,6 +620,7 @@ const createLoserDiv = (rowNumber) => {
 
 
 function refreshPage() {
+	game.classList.remove('disabled-div');
 	playAgainSound();
 	setTimeout(() => {
 		backgroundMusic.play();	
@@ -672,6 +682,8 @@ function refreshPage() {
 	})();
   }
   myDiv.classList.remove('disabled-div');
+  game.classList.remove('disabled-div');
+  keyboardInput = true;
 
 const convertToKurdishWord = (number) => {
 	const wordMap = {
@@ -811,22 +823,42 @@ function playSuccessSound() {
 
   function playClickSound() {
     var Audio = document.getElementById("click-audio");
-    Audio.volume = 0.04; // Adjust the volume level (0.0 to 1.0)
+    Audio.volume = 0.08; // Adjust the volume level (0.0 to 1.0)
     Audio.currentTime = 0; // Reset the audio to the beginning
     Audio.play();
   }
 
   function playButtonSound() {
     var Audio = document.getElementById("button-audio");
-    Audio.volume = 0.04; // Adjust the volume level (0.0 to 1.0)
+    Audio.volume = 0.08; // Adjust the volume level (0.0 to 1.0)
     Audio.currentTime = 0; // Reset the audio to the beginning
     Audio.play();
   }
 
+  function playTipSound() {
+    var Audio = document.getElementById("tip-audio");
+    Audio.volume = 0.1 // Adjust the volume level (0.0 to 1.0)
+    Audio.currentTime = 0; // Reset the audio to the beginning
+    Audio.play();
+  }
+
+  function 		playNoTipSound()  {
+    var Audio = document.getElementById("notip-audio");
+    Audio.volume = 0.1; // Adjust the volume level (0.0 to 1.0)
+    Audio.currentTime = 0; // Reset the audio to the beginning
+    Audio.play();
+  }
+
+
+  
+
   function playBackgroundMusic() {
-	var backgroundMusic = document.getElementById("background-music");
-	backgroundMusic.volume = 0.15; // Adjust the volume level (0.0 to 1.0)
-	backgroundMusic.play();
+	var toggleButton = document.getElementById("toggleMusic");
+	if (toggleButton.checked) {
+	  var backgroundMusic = document.getElementById("background-music");
+	  backgroundMusic.volume = 0.15; // Adjust the volume level (0.0 to 1.0)
+	  backgroundMusic.play();
+	}
   }
   
   var backgroundMusic = document.getElementById("background-music");
@@ -873,4 +905,76 @@ function playSuccessSound() {
   document.getElementById("toggleSfx").addEventListener("change", toggleSfx);
   
   // Play the background music initially
+  
+
+
+  // Function to set a cookie with a given name, value, and expiration date
+function setCookie(name, value, days) {
+	var expires = "";
+	if (days) {
+	  var date = new Date();
+	  date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+	  expires = "; expires=" + date.toUTCString();
+	}
+	document.cookie = name + "=" + (value || "") + expires + "; path=/";
+  }
+  
+  // Function to get the value of a cookie by its name
+  function getCookie(name) {
+	var nameEQ = name + "=";
+	var ca = document.cookie.split(';');
+	for (var i = 0; i < ca.length; i++) {
+	  var c = ca[i];
+	  while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+	  if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+	}
+	return null;
+  }
+  
+  // Function to handle the toggle state change
+  function handleToggleChange(toggleId) {
+	var toggle = document.getElementById(toggleId);
+	setCookie(toggleId, toggle.checked, 365); // Store the toggle state in a cookie for 1 year
+  }
+  
+  // Function to initialize the toggle states from cookies
+  function initializeToggleStates() {
+	var toggles = document.getElementsByClassName("toggle2");
+	for (var i = 0; i < toggles.length; i++) {
+	  var toggle = toggles[i];
+	  var toggleId = toggle.getAttribute("id");
+	  var toggleState = getCookie(toggleId);
+	  if (toggleState !== null) {
+		toggle.checked = (toggleState === "true");
+	  }
+	}
+	applySfxSettings()
+  }
+  
+  // Call the initializeToggleStates function when the page is loaded
+  window.onload = initializeToggleStates;
+ 
+
+  function applySfxSettings() {
+	var toggleButton = document.getElementById("toggleSfx");
+	var audioElements = document.querySelectorAll("audio");
+  
+	if (toggleButton.checked) {
+	  // Enable sound effects
+	  audioElements.forEach(function (audio) {
+		if (audio.id !== "background-music") {
+		  audio.muted = false;
+		}
+	  });
+	} else {
+	  // Disable sound effects
+	  audioElements.forEach(function (audio) {
+		if (audio.id !== "background-music") {
+		  audio.muted = true;
+		}
+	  });
+	}
+  }
+  
+  // Call applySfxSettings initially to apply the sound effects settings
   
