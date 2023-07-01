@@ -704,17 +704,17 @@ input:checked + .slider:before {
   }
   
 
-.na1: hover {
+.na1:hover {
 	background-color: #616364;
 	color: #ffffff;
 	transition: 0.2s
 }
-.na2: hover {
+.na2:hover {
 	background-color: #616364;
 	color: #ffffff;
 	transition: 0.2s
 }
-.na3: hover {
+.na3:hover {
 	background-color: #616364;
 	color: #fadb54;
 	transition: 0.2s
@@ -779,7 +779,7 @@ input:checked + .slider:before {
 	justify-content: center;
 	align-items: center;
 	animation: pop-up 0.5s forwards;
-	animation-delay: 1s;
+	animation-delay: 2s;
 	z-index: 9999;
 
 }
