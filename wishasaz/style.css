@@ -740,7 +740,7 @@ input:checked + .slider:before {
 	justify-content: center;
 	align-items: center;
 	animation: pop-up 0.5s forwards;
-	animation-delay: 2s;
+	animation-delay: 2.5s;
 	z-index: 9999;
 }
 
@@ -779,7 +779,7 @@ input:checked + .slider:before {
 	justify-content: center;
 	align-items: center;
 	animation: pop-up 0.5s forwards;
-	animation-delay: 2s;
+	animation-delay: 2.5s;
 	z-index: 9999;
 
 }
