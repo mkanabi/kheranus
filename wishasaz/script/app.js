@@ -15,7 +15,6 @@ const fetchRandomWord = async () => {
 	if (dictionaryArray.length > 0) {
 		const randomIndex = Math.floor(Math.random() * dictionaryArray.length);
 		const randomWord = dictionaryArray[randomIndex];
-		console.log('Random Word:', randomWord);
 		return {
 			word: randomWord,
 			details: ''
@@ -37,8 +36,6 @@ let details;
 		} = await fetchRandomWord();
 		word = fetchedWord;
 		details = fetchedDetails;
-		console.log(word);
-		console.log(details);
 	} catch (error) {
 		console.error('Error fetching random word:', error.message);
 	}
@@ -136,7 +133,6 @@ if ('vibrate' in navigator) {
   function triggerHapticFeedback() {
     // Implement an alternative feedback mechanism, such as visual or auditory cues
     // This can be a simple animation, a sound effect, or any other feedback method suitable for your application
-    console.log('Haptic feedback not supported on this device.');
   }
 }
 
@@ -144,7 +140,6 @@ if ('vibrate' in navigator) {
 const handleClick = (key) => {
 	playButtonSound()	
 	triggerHapticFeedback();
-	console.log(' clicked', key);
 	if (keyboardInput === false) {
 		return;
 	}
@@ -175,7 +170,6 @@ const addLetter = (key, isKeyboardInput = false) => {
 		guessRow[currentRow][currentTile] = key;
 		tile.setAttribute('data', key);
 		currentTile++;
-		console.log('guessRow', guessRow);
 	}
 	
 };
@@ -229,21 +223,14 @@ const checkRow = async () => {
 		rowDone = false;
 		triggerHapticFeedback();
 		const guess = guessRow[currentRow].join('');
-		console.log('const check row');
 		if (currentTile > 4) {
-			console.log('guess is' + guess, 'word is' + word)
 
 			checkWordInDictionary(guess);
 			const existsInDictionary = await checkWordInDictionary(guess);
 			if (existsInDictionary) {
-				console.log("functiony");
-				console.log(checkWordInDictionary(guess));
-
-				console.log(currentRow);
 				if (word == guess) {
 					flipTile();
 function refreshPage() {
-  console.log('New word is', word);
   // Clear user inputs
   guessRow.forEach((guessRow, guessRowIndex) => {
     guessRow.forEach((guess, guessIndex) => {
@@ -290,7 +277,6 @@ function refreshPage() {
  
 
 }
-					console.log('word is correct');
 					isGameOver = true;
 					isGameWon = true;
 					const winnerDiv = createWinnerDiv(currentRow);
@@ -302,7 +288,6 @@ function refreshPage() {
 					flipTile();
 					currentRow++;
 					currentTile = 0;
-					console.log('word is not correct');
 					showMessage('وشەیەکی تر هەڵبژێرە');
 				} else if (currentRow <= 5) {
 					flipTile();
@@ -320,7 +305,6 @@ function refreshPage() {
 				}
 
 			} else {
-				console.log('word is not in dictionary');
 				showMessage('ئەم وشەیە لە فەرهەنگدا نییە');
 
 			}
@@ -439,7 +423,6 @@ setTimeout(() => {
 }, 1000);	
 	keyboardInput = true;
 	triggerHapticFeedback()
-	console.log('hide popup')
 	document.getElementsByClassName('popup')[0].style.display = 'none';
 	myDiv.classList.remove('disabled-div');
 
@@ -449,7 +432,6 @@ setTimeout(() => {
 function showPopup() {
 	keyboardInput = false;
 	triggerHapticFeedback()
-	console.log('show popup')
 	document.getElementsByClassName('popup')[0].style.display = 'block';
 	document.getElementsByClassName('popup')[0].classList.add('show');
 	myDiv.classList.add('disabled-div');
@@ -566,7 +548,6 @@ function seeMeaning() {
 
 const createWinnerDiv = (rowNumber) => {
 	backgroundMusic.pause();
-	console.log('create winner div');
 	const div = document.createElement('div');
 	div.classList.add('winner');
 	const closeButton = document.createElement('span');
@@ -574,7 +555,6 @@ const createWinnerDiv = (rowNumber) => {
 
 	const header = document.createElement('h3');
 	const rowWord = convertToKurdishWord(`${rowNumber}`);
-	console.log(rowWord);
 	header.textContent = `پیرۆزە! توانیت بە ` + rowWord + ` هەڵهێنان براوە بیت! وشەکە بریتیی بوو لە ` + word + ` `;
 
 	div.appendChild(header);
@@ -589,7 +569,6 @@ const createWinnerDiv = (rowNumber) => {
 
 const createLoserDiv = (rowNumber) => {
 	backgroundMusic.pause();
-	console.log('create winner div');
 	const div = document.createElement('div');
 	div.classList.add('loser');
 	const closeButton = document.createElement('span');
@@ -663,8 +642,6 @@ function refreshPage() {
 		const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
 		word = fetchedWord;
 		details = fetchedDetails;
-		console.log(word);
-		console.log(details);
 	  } catch (error) {
 		console.error('Error fetching random word:', error.message);
 	  }
@@ -713,7 +690,6 @@ const displaySuccessMessage = (msg) => {
 	messageElement.textContent = msg;
 	messageElement.style.color = 'white'; // Set the text color to black (or any other desired color)
 	messageElement.style.fontSize = 'px'; // Set the font size (adjust as needed)
-	console.log(msg);
 	messageDisplay.append(messageElement);
 
 	setTimeout(() => {
@@ -748,7 +724,6 @@ function getIPAddress(callback) {
       callback(ipAddress);
     })
     .catch(error => {
-      console.log(error);
       callback(null);
     });
 }
@@ -773,13 +748,10 @@ function recordVisitorDetails() {
       // Append the log entry to visit.txt
       fs.appendFile('visit.txt', logEntry, err => {
         if (err) {
-          console.log("Error recording visitor details:", err);
         } else {
-          console.log("Visitor details recorded successfully");
         }
       });
     } else {
-      console.log("Unable to retrieve visitor's IP address");
     }
   });
 }
