@@ -376,32 +376,28 @@ const addColorToKey = (letter, color) => {
 }
 
 const flipTile = () => {
-	
-
 	const rowTiles = document.querySelector('#guessRow' + currentRow).childNodes;
 	let checkWord = word;
-	const guess = []
+	const guess = [];
 
 	rowTiles.forEach(tile => {
 		guess.push({
 			letter: tile.getAttribute('data'),
 			color: 'grey'
-		})
+		});
 	});
 
 	guess.forEach((guess, index) => {
-		if (guess.letter == word[index]) {
+		if (guess.letter === word[index]) {
 			guess.color = 'green';
-			greened=guess.letter;
-			checkWord = checkWord.replace(guess.letter, '');
-			
-		} else
-		if (checkWord.includes(guess.letter)&&guess.letter==greened) {
+			checkWord = checkWord.substring(0, index) + checkWord.substring(index + 1);
+		} else if (checkWord.includes(guess.letter)) {
 			guess.color = 'yellow';
-			checkWord = checkWord.replace(guess.letter, '');
+			checkWord = checkWord.substring(0, checkWord.indexOf(guess.letter)) + checkWord.substring(checkWord.indexOf(guess.letter) + 1);
 		}
-
 	});
+
+
 
 
 var greened = 0;
