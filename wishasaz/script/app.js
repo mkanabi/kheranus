@@ -142,7 +142,7 @@ if ('vibrate' in navigator) {
 
 
 const handleClick = (key) => {
-	 playClickSound();
+	playButtonSound()	
 	triggerHapticFeedback();
 	console.log(' clicked', key);
 	if (keyboardInput === false) {
@@ -203,6 +203,7 @@ document.addEventListener('keydown', handleKeyPress);
 
 const deleteLetter = () => {
 	triggerHapticFeedback();
+	playButtonSound()
 
 	if (isGameOver) {
 		return; // Exit the function if the game is over
@@ -223,6 +224,7 @@ function disableKeyboardInput(event) {
 // Add event listener to disable keyboard input
 
 const checkRow = async () => {
+	playButtonSound()
 	if (rowDone === true) {
 		rowDone = false;
 		triggerHapticFeedback();
@@ -307,7 +309,6 @@ function refreshPage() {
 					const winnerDiv = createWinnerDiv(currentRow);
 					document.body.appendChild(winnerDiv);
 					setTimeout(playSuccessSound, 200);
-
 				} else if (currentRow < 5) {
 					flipTile();
 					currentRow++;
@@ -316,7 +317,6 @@ function refreshPage() {
 					showMessage('وشەیەکی تر هەڵبژێرە');
 				} else if (currentRow <= 5) {
 					flipTile();
-					console.log('game won');
 					const loserDiv = createLoserDiv();
 					document.body.appendChild(loserDiv);
 					game.classList.add('disabled-div');
@@ -324,6 +324,8 @@ function refreshPage() {
 					keyboardInput = false;
 					document.addEventListener('keydown', disableKeyboardInput);
 					setTimeout(playLoseSound, 1000);
+					backgroundMusic.pause();
+
 
 
 
@@ -446,10 +448,7 @@ function hidePopup() {
 	myDiv.classList.remove('disabled-div');
 
 }
-window.addEventListener("scroll", function() {
-	let header = document.querySelector("header");
-	header.classList.toggle("sticky", window.scrollY > 0);
-});
+
 
 function showPopup() {
 	keyboardInput = false;
@@ -544,6 +543,7 @@ const tip = document.querySelector('.tip');
 let isKeyboardVisible = false;
 
 toggleButton.addEventListener('click', function() {
+	playClickSound()
   triggerHapticFeedback();
   if (toggleButton.checked) {
     keyboard.style.display = 'grid';
@@ -567,6 +567,7 @@ function seeMeaning() {
   }
 
 const createWinnerDiv = (rowNumber) => {
+	backgroundMusic.pause();
 	console.log('create winner div');
 	const div = document.createElement('div');
 	div.classList.add('winner');
@@ -589,6 +590,7 @@ const createWinnerDiv = (rowNumber) => {
 };
 
 const createLoserDiv = (rowNumber) => {
+	backgroundMusic.pause();
 	console.log('create winner div');
 	const div = document.createElement('div');
 	div.classList.add('loser');
@@ -610,7 +612,10 @@ const createLoserDiv = (rowNumber) => {
 
 function refreshPage() {
 	playAgainSound();
-  
+	setTimeout(() => {
+		backgroundMusic.play();	
+	}, 1000);
+
 	// Clear user inputs
 	guessRow.forEach((guessRow, guessRowIndex) => {
 	  guessRow.forEach((guess, guessIndex) => {
@@ -618,7 +623,7 @@ function refreshPage() {
 		tile.textContent = '';
 		guessRow[guessIndex] = '';
 		tile.setAttribute('data', '');
-		tile.classList.remove('flip', 'green', 'yellow');
+		tile.classList.remove('flip', 'green', 'yellow', 'grey');
 	  });
 	});
   
@@ -643,7 +648,7 @@ function refreshPage() {
 	// Remove color classes from keys
 	keys.forEach(function (key) {
 	  const buttonElement = document.getElementById(key);
-	  buttonElement.classList.remove('green', 'yellow');
+	  buttonElement.classList.remove('green', 'yellow','grey');
 	});
   
 	// Clear message display
@@ -666,7 +671,7 @@ function refreshPage() {
 	  }
 	})();
   }
-  
+  myDiv.classList.remove('disabled-div');
 
 const convertToKurdishWord = (number) => {
 	const wordMap = {
@@ -806,7 +811,14 @@ function playSuccessSound() {
 
   function playClickSound() {
     var Audio = document.getElementById("click-audio");
-    Audio.volume = 0.1; // Adjust the volume level (0.0 to 1.0)
+    Audio.volume = 0.04; // Adjust the volume level (0.0 to 1.0)
+    Audio.currentTime = 0; // Reset the audio to the beginning
+    Audio.play();
+  }
+
+  function playButtonSound() {
+    var Audio = document.getElementById("button-audio");
+    Audio.volume = 0.04; // Adjust the volume level (0.0 to 1.0)
     Audio.currentTime = 0; // Reset the audio to the beginning
     Audio.play();
   }
@@ -817,9 +829,11 @@ function playSuccessSound() {
 	backgroundMusic.play();
   }
   
+  var backgroundMusic = document.getElementById("background-music");
+
   function toggleMusic() {
+	playClickSound()
 	var toggleButton = document.getElementById("toggleMusic");
-	var backgroundMusic = document.getElementById("background-music");
   
 	if (toggleButton.checked) {
 	  // Enable background music
@@ -833,6 +847,7 @@ function playSuccessSound() {
   }
   
   function toggleSfx() {
+	playClickSound()
 	var toggleButton = document.getElementById("toggleSfx");
 	var audioElements = document.querySelectorAll("audio");
   
