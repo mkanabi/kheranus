@@ -286,19 +286,6 @@ function refreshPage() {
   keyboardInput = true;
   document.removeEventListener('keydown', disableKeyboardInput);
   
-  // Fetch new random word
-  (async () => {
-    try {
-	
-      const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
-      word = fetchedWord;
-      details = fetchedDetails;
-      console.log(word);
-      console.log(details);
-    } catch (error) {
-      console.error('Error fetching random word:', error.message);
-    }
-  })();
   
  
 
@@ -391,11 +378,17 @@ const flipTile = () => {
 		if (guess.letter === word[index]) {
 			guess.color = 'green';
 			checkWord = checkWord.substring(0, index) + checkWord.substring(index + 1);
-		} else if (checkWord.includes(guess.letter)) {
-			guess.color = 'yellow';
-			checkWord = checkWord.substring(0, checkWord.indexOf(guess.letter)) + checkWord.substring(checkWord.indexOf(guess.letter) + 1);
 		}
 	});
+
+	guess.forEach((guess, index) => {
+		if (guess.color === 'grey' && checkWord.includes(guess.letter)) {
+			const wordIndex = checkWord.indexOf(guess.letter);
+			guess.color = 'yellow';
+			checkWord = checkWord.substring(0, wordIndex) + checkWord.substring(wordIndex + 1);
+		}
+	});
+
 
 
 
@@ -677,6 +670,13 @@ function refreshPage() {
 	  }
 	})();
   }
+
+
+
+
+
+
+  
   myDiv.classList.remove('disabled-div');
   game.classList.remove('disabled-div');
   keyboardInput = true;
