@@ -12,7 +12,11 @@
     <meta property="og:url" content="https://kanabi.me/wishasaz/play.html">
     <audio id="success-audio" src="audio/win.mp3"></audio>
     <audio id="lose-audio" src="audio/lose.mp3"></audio>
-      <audio id="ambient-audio" src="audio/back.mp3" loop></audio>
+    <audio id="flip-audio" src="audio/flip.mp3"></audio>
+    <audio id="green-audio" src="audio/green.wav"></audio>
+    <audio id="again-audio" src="audio/palyagain.mp3"></audio>
+    <audio id="click-audio" src="audio/click.mp3"></audio>
+    <audio id="background-music" src="audio/ambient.mp3" loop></audio>
 
     <link rel="icon" href="img/tit.png" type="image/x-icon">
 
@@ -25,9 +29,28 @@
         <div class="dropdown-content">
           <button onclick="showAbout()">دەربارە</button>
           <button onclick="showPopup()">یارمەتی</button>
+          <div class="keyswitch2">
+            <h3 class="text">میوزیک</h3>
+            <label class="switch2">
+              <input class="toggle2" type="checkbox" id="toggleMusic" checked>
+              <span class="slider2"></span>
+              <span class="card-side"></span>
+            </label>
+
+          </div>
+          <div class="keyswitch2">
+            <h3 class="text2">دەنگ</h3>
+            <label class="switch2">
+              <input class="toggle2" type="checkbox" id="toggleSfx" checked>
+              <span class="slider2"></span>
+              <span class="card-side"></span>
+            </label>
+
+          </div>
+
         </div>
       </div>
-    
+
       <h1 id="title">
         <img src="img/logo.png" alt="Logo">
       </h1>
@@ -89,12 +112,14 @@
 
 
       <div class="keyswitch">
-        <label class="switch">
-          <input type="checkbox" id="toggleButton" checked>
-          <span class="slider round"></span>
+        <label class="switch2">
+          <input class="toggle2" type="checkbox" id="toggleButton" checked>
+          <span class="slider2"></span>
+          <span class="card-side"></span>
         </label>
         <h3 class="text">تەختەکلیلی سەر ڕوونما</h3>
       </div>
+    
 
       <div class="visible-keyboard" id="key"></div>
       <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>

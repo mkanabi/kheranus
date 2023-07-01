@@ -142,6 +142,7 @@ if ('vibrate' in navigator) {
 
 
 const handleClick = (key) => {
+	 playClickSound();
 	triggerHapticFeedback();
 	console.log(' clicked', key);
 	if (keyboardInput === false) {
@@ -239,13 +240,74 @@ const checkRow = async () => {
 				console.log(currentRow);
 				if (word == guess) {
 					flipTile();
-					showMessage('نایابە');
+function refreshPage() {
+  console.log('New word is', word);
+  // Clear user inputs
+  guessRow.forEach((guessRow, guessRowIndex) => {
+    guessRow.forEach((guess, guessIndex) => {
+      const tile = document.getElementById('guessRow-' + guessRowIndex + '-tile-' + guessIndex);
+      tile.textContent = '';
+      guessRow[guessIndex] = '';
+      tile.setAttribute('data', '');
+      tile.classList.remove('flip', 'green', 'yellow');
+    });
+  });
+
+  // Reset game variables
+  currentRow = 0;
+  currentTile = 0;
+  isGameOver = false;
+  isGameWon = false;
+  keyboardInput = true;
+  rowDone = true;
+
+  // Remove winner and loser divs if they exist
+  const winnerDiv = document.querySelector('.winner');
+  const loserDiv = document.querySelector('.loser');
+  if (winnerDiv) {
+    winnerDiv.remove();
+  }
+  if (loserDiv) {
+    loserDiv.remove();
+  }
+
+  // Remove color classes from keys
+  keys.forEach(function (key) {
+    const buttonElement = document.getElementById(key);
+    buttonElement.classList.remove('green', 'yellow');
+  });
+
+  // Clear message display
+  messageDisplay.innerHTML = '';
+
+  // Enable keyboard input
+  keyboardInput = true;
+  document.removeEventListener('keydown', disableKeyboardInput);
+  
+  // Fetch new random word
+  (async () => {
+    try {
+	
+      const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
+      word = fetchedWord;
+      details = fetchedDetails;
+      console.log(word);
+      console.log(details);
+    } catch (error) {
+      console.error('Error fetching random word:', error.message);
+    }
+  })();
+  
+ 
+
+}
 					console.log('word is correct');
 					isGameOver = true;
 					isGameWon = true;
 					const winnerDiv = createWinnerDiv(currentRow);
 					document.body.appendChild(winnerDiv);
-					playSuccessSound();
+					setTimeout(playSuccessSound, 200);
+
 				} else if (currentRow < 5) {
 					flipTile();
 					currentRow++;
@@ -261,6 +323,8 @@ const checkRow = async () => {
 					playLoseSound();
 					keyboardInput = false;
 					document.addEventListener('keydown', disableKeyboardInput);
+					setTimeout(playLoseSound, 1000);
+
 
 
 				}
@@ -309,6 +373,7 @@ const addColorToKey = (letter, color) => {
 }
 
 const flipTile = () => {
+	
 
 	const rowTiles = document.querySelector('#guessRow' + currentRow).childNodes;
 	let checkWord = word;
@@ -337,9 +402,12 @@ const flipTile = () => {
 
 	rowTiles.forEach((tile, index) => {
 		setTimeout(() => {
+			setTimeout(playFlipSound(), 200);
 			tile.classList.add('flip');
 			tile.classList.add(guess[index].color);
 			addColorToKey(guess[index].letter, guess[index].color);
+			if(guess[index].color == 'green'&&isGameWon == false){
+				playGreenSound();}			
 
 		}, 500 * index);
 
@@ -370,13 +438,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
   
 function hidePopup() {
-	
+	playBackgroundMusic();
 	keyboardInput = true;
 	triggerHapticFeedback()
 	console.log('hide popup')
 	document.getElementsByClassName('popup')[0].style.display = 'none';
 	myDiv.classList.remove('disabled-div');
-	playAudio();
 
 }
 window.addEventListener("scroll", function() {
@@ -542,9 +609,64 @@ const createLoserDiv = (rowNumber) => {
 
 
 function refreshPage() {
-	location.reload();
-}
-
+	playAgainSound();
+  
+	// Clear user inputs
+	guessRow.forEach((guessRow, guessRowIndex) => {
+	  guessRow.forEach((guess, guessIndex) => {
+		const tile = document.getElementById('guessRow-' + guessRowIndex + '-tile-' + guessIndex);
+		tile.textContent = '';
+		guessRow[guessIndex] = '';
+		tile.setAttribute('data', '');
+		tile.classList.remove('flip', 'green', 'yellow');
+	  });
+	});
+  
+	// Reset game variables
+	currentRow = 0;
+	currentTile = 0;
+	isGameOver = false;
+	isGameWon = false;
+	keyboardInput = true;
+	rowDone = true;
+  
+	// Remove winner and loser divs if they exist
+	const winnerDiv = document.querySelector('.winner');
+	const loserDiv = document.querySelector('.loser');
+	if (winnerDiv) {
+	  winnerDiv.remove();
+	}
+	if (loserDiv) {
+	  loserDiv.remove();
+	}
+  
+	// Remove color classes from keys
+	keys.forEach(function (key) {
+	  const buttonElement = document.getElementById(key);
+	  buttonElement.classList.remove('green', 'yellow');
+	});
+  
+	// Clear message display
+	messageDisplay.innerHTML = '';
+  
+	// Enable keyboard input
+	keyboardInput = true;
+	document.removeEventListener('keydown', disableKeyboardInput);
+  
+	// Fetch new random word
+	(async () => {
+	  try {
+		const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
+		word = fetchedWord;
+		details = fetchedDetails;
+		console.log(word);
+		console.log(details);
+	  } catch (error) {
+		console.error('Error fetching random word:', error.message);
+	  }
+	})();
+  }
+  
 
 const convertToKurdishWord = (number) => {
 	const wordMap = {
@@ -648,3 +770,92 @@ function recordVisitorDetails() {
     }
   });
 }
+
+function playSuccessSound() {
+	var successAudio = document.getElementById("success-audio");
+	successAudio.play();
+  }
+  
+  // Call playSuccessSound() after a 2-second delay
+  function playLoseSound() {
+    var loseAudio = document.getElementById("lose-audio");
+    loseAudio.play();
+  }
+
+  // Call playSuccessSound() after a 2-second delay
+  function playFlipSound() {
+    var flipAudio = document.getElementById("flip-audio");
+    flipAudio.volume = 0.1; // Adjust the volume level (0.0 to 1.0)
+    flipAudio.currentTime = 0; // Reset the audio to the beginning
+    flipAudio.play();
+  }
+
+  function playGreenSound() {
+    var Audio = document.getElementById("green-audio");
+    Audio.volume = 0.05; // Adjust the volume level (0.0 to 1.0)
+    Audio.currentTime = 0; // Reset the audio to the beginning
+    Audio.play();
+  }
+
+  function playAgainSound() {
+    var Audio = document.getElementById("again-audio");
+    Audio.volume = 0.2; // Adjust the volume level (0.0 to 1.0)
+    Audio.currentTime = 0; // Reset the audio to the beginning
+    Audio.play();
+  }
+
+  function playClickSound() {
+    var Audio = document.getElementById("click-audio");
+    Audio.volume = 0.1; // Adjust the volume level (0.0 to 1.0)
+    Audio.currentTime = 0; // Reset the audio to the beginning
+    Audio.play();
+  }
+
+  function playBackgroundMusic() {
+	var backgroundMusic = document.getElementById("background-music");
+	backgroundMusic.volume = 0.15; // Adjust the volume level (0.0 to 1.0)
+	backgroundMusic.play();
+  }
+  
+  function toggleMusic() {
+	var toggleButton = document.getElementById("toggleMusic");
+	var backgroundMusic = document.getElementById("background-music");
+  
+	if (toggleButton.checked) {
+	  // Enable background music
+	  backgroundMusic.muted = false;
+	  playBackgroundMusic();
+	} else {
+	  // Disable background music
+	  backgroundMusic.muted = true;
+	  backgroundMusic.pause();
+	}
+  }
+  
+  function toggleSfx() {
+	var toggleButton = document.getElementById("toggleSfx");
+	var audioElements = document.querySelectorAll("audio");
+  
+	if (toggleButton.checked) {
+	  // Enable sound effects
+	  audioElements.forEach(function(audio) {
+		if (audio.id !== "background-music") {
+		  audio.muted = false;
+		}
+	  });
+	} else {
+	  // Disable sound effects
+	  audioElements.forEach(function(audio) {
+		if (audio.id !== "background-music") {
+		  audio.muted = true;
+		}
+	  });
+	}
+  }
+  
+  // Event listeners for toggle switch changes
+  document.getElementById("toggleMusic").addEventListener("change", toggleMusic);
+  document.getElementById("toggleSfx").addEventListener("change", toggleSfx);
+  
+  // Play the background music initially
+  
