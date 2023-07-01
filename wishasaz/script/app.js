@@ -342,9 +342,20 @@ const showMessage = (message) => {
 
 
 const addColorToKey = (letter, color) => {
-	const key = document.getElementById(letter);
-	key.classList.add(color)
-}
+	
+	console.log(letter);
+	if (letter === 'ه') {
+		const additionalKey = document.getElementById('هـ');
+		additionalKey.classList.add(color);
+	  }else{
+		const key = document.getElementById(letter);
+		key.classList.add(color);
+	}
+	
+	
+
+  };
+  
 
 const flipTile = () => {
 	const rowTiles = document.querySelector('#guessRow' + currentRow).childNodes;
@@ -715,47 +726,6 @@ function toggleDropdown(event) {
   });
 
 
-// Function to get visitor's IP address
-function getIPAddress(callback) {
-  fetch("https://api.ipify.org?format=json")
-    .then(response => response.json())
-    .then(data => {
-      const ipAddress = data.ip;
-      callback(ipAddress);
-    })
-    .catch(error => {
-      callback(null);
-    });
-}
-
-// Function to record visitor details
-function recordVisitorDetails() {
-  // Get visitor's IP address
-  getIPAddress(ipAddress => {
-    if (ipAddress) {
-      // Record IP address, timestamp, and duration
-      const timestamp = new Date();
-      const duration = (new Date() - window.performance.timing.navigationStart) / 1000;
-      const details = {
-        ipAddress,
-        timestamp: timestamp.toISOString(),
-        duration: Math.round(duration)
-      };
-      
-      // Convert details to a log entry
-      const logEntry = `${JSON.stringify(details)}\n`;
-      
-      // Append the log entry to visit.txt
-      fs.appendFile('visit.txt', logEntry, err => {
-        if (err) {
-        } else {
-        }
-      });
-    } else {
-    }
-  });
-}
-
 function playSuccessSound() {
 	var successAudio = document.getElementById("success-audio");
 	successAudio.play();
@@ -945,4 +915,6 @@ function setCookie(name, value, days) {
   }
   
   // Call applySfxSettings initially to apply the sound effects settings
+  
+
   
