@@ -584,8 +584,10 @@ input:checked + .slider:before {
 	display: flex;
 	justify-content: space-between;
 	width: 100%;
+	
 	max-width: 320px;
-	padding-top: 2px;
+	
+	padding-top: 2px
 }
 
 .playagain {
@@ -677,14 +679,12 @@ input:checked + .slider:before {
 }
 
 @media (max-width: 700px) {
-	.cont, .control{
+	.cont{
 		margin-top: 10px;
 		display: flex;
 		justify-content: space-between;
 		width: 70%;
-		
 		max-width: 250px;
-		
 		padding-top: 2px
 	}
   }
