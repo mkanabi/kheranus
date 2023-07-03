@@ -232,6 +232,8 @@ span{
 	cursor: pointer
 }
 
+
+
 .closebtn:hover{
 	color: #0044c2;
 }
@@ -577,16 +579,24 @@ input:checked + .slider:before {
 	
 	padding-top: 2px
 }
+.control {
+	margin-top: 10px;
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	max-width: 320px;
+	padding-top: 2px;
+}
+
 .playagain {
-	display: relative;
 	font-family: 'rudawregular2';
-	border: none;
-	background: white;
-	color: #ff0707;
+	border: 1px solid #616364;
+	background: none;
+	color: #ffffff;
 	font-size: 16px;
-	width: 50%;
-	padding: 5px 10%;
+	padding: 5px 20px;
 	border-radius: 15px;
+	width: 50%
 }
 
 .playagain:hover {
@@ -601,42 +611,17 @@ input:checked + .slider:before {
 }
 
 
-.playagain2 {
-	display: relative;
-	font-family: 'rudawregular2';
-	border: none;
-	background: white;
-	color: #00ad31;
-	font-size: 16px;
-	width: 50%;
-	padding: 5px 10%;
-	border-radius: 15px;
-}
-
-
-.playagain2:hover {
-	background: #00ad31;
-	color: white;
-	transition: 0.2s
-}
-.playagain2:active {
-	background: #00ad31;
-	color: white;
-	transition: 0.2s
-}
-
-
 .seemeaning {
-	display: relative;
 	font-family: 'rudawregular2';
-	border: none;
-	background: rgb(255, 255, 255);
-	color: #e0c021;
+	border: 1px solid #616364;
+	background: none;
+	color: #ffffff;
 	font-size: 16px;
-	width: 50%;
-	margin-top: 10px;
-	padding: 5px 10%;
-	border-radius: 15px;
+	border-radius: 20px;
+	width: 48%;
+	padding-left: 5%;
+	padding-right: 5%;
+	text-align: center;
 }
 
 .seemeaning:hover {
@@ -666,6 +651,7 @@ input:checked + .slider:before {
 	border-radius: 15px;
 	width: 39%
 }
+
 .na2 {
 	font-family: 'rudawregular2';
 	border: 1px solid #616364;
@@ -691,7 +677,7 @@ input:checked + .slider:before {
 }
 
 @media (max-width: 700px) {
-	.cont {
+	.cont, .control{
 		margin-top: 10px;
 		display: flex;
 		justify-content: space-between;
@@ -720,7 +706,10 @@ input:checked + .slider:before {
 	transition: 0.2s
 }
 .winner {
-	position: fixed;
+
+	position: absolute;
+	top: 0;
+	left: 0;
 	visibility: hidden; /* Initially hide the div */
 	flex-direction: column;
 	top: 50%;
@@ -728,21 +717,26 @@ input:checked + .slider:before {
 	transform: translate(-50%, -50%);
 	width: 90%;
 	max-width: 400px;
-	background-color: #538d4e;
-	color: #FFFFFF;
-	opacity: 90%;
+	background-color: rgba(255, 255, 255, 1);
+	color: #493b3b;
+	opacity: 70%;
 	border: 1px solid black;
 	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 	z-index: 9999;
 	text-align: center;
-	border-radius: 20px;
-	padding-bottom: 20px;
+	border-radius: 30px;
 	justify-content: center;
 	align-items: center;
-	animation: pop-up 0.5s forwards;
-	animation-delay: 2.5s;
+	animation: pop-up 0.5s forwards 2.5s, fade-out 1s forwards ease-out 6s;
 	z-index: 9999;
+	cursor: pointer;
+
+
 }
+.bold {
+	font-weight: bold;
+	color: rgb(0, 147, 12);
+  }
 
 @keyframes pop-up {
 	0% {
@@ -753,51 +747,23 @@ input:checked + .slider:before {
 
 	100% {
 		visibility: visible; /* Make the div visible at the end of the animation */
-		opacity: 1;
+		opacity: 0.8;
 		transform: translate(-50%, -50%) scale(1);
 	}
 }
-.loser {
-	position: fixed;
-	visibility: hidden; /* Initially hide the div */
-	display: flex;
-	flex-direction: column;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	width: 90%;
-	max-width: 400px;
-	background-color: #a80024;
-	color: #FFFFFF;
-	opacity: 90%;
-	border: 1px solid black;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-	z-index: 9999;
-	text-align: center;
-	border-radius: 20px;
-	padding-bottom: 20px;
-	justify-content: center;
-	align-items: center;
-	animation: pop-up 0.5s forwards;
-	animation-delay: 2.5s;
-	z-index: 9999;
 
-}
-
-@keyframes pop-up {
+@keyframes fade-out {
 	0% {
-		visibility: hidden; /* Initially hidden */
-		opacity: 0;
-		transform: translate(-50%, -55%) scale(0.8);
+		opacity: 0.8;
+		transform: translate(-50%, -50%) scale(1);
 	}
 
 	100% {
-		visibility: visible; /* Make the div visible at the end of the animation */
-		opacity: 1;
-		transform: translate(-50%, -50%) scale(1);
+		opacity: 0;
+		transform: translate(-50%, 100%) scale(0.9);
+		display: none;
 	}
 }
-
 
 .na1:active{
 background-color: #cb1111;

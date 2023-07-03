@@ -5,6 +5,10 @@ const en = document.getElementById('en');
 const messageDisplay = document.querySelector('.message');
 const messageDisplay2 = document.querySelector('.remessage');
 const game = document.querySelector('.game');
+const cbut = document.querySelector('.cbut');
+const control = document.querySelector('.control');
+
+
 
 
 const fetchRandomWord = async () => {
@@ -15,6 +19,7 @@ const fetchRandomWord = async () => {
 	if (dictionaryArray.length > 0) {
 		const randomIndex = Math.floor(Math.random() * dictionaryArray.length);
 		const randomWord = dictionaryArray[randomIndex];
+		console.log(randomWord)
 		return {
 			word: randomWord,
 			details: ''
@@ -239,7 +244,7 @@ function refreshPage() {
       guessRow[guessIndex] = '';
       tile.setAttribute('data', '');
       tile.classList.remove('flip', 'green', 'yellow');
-    });
+	  });
   });
 
   // Reset game variables
@@ -275,6 +280,7 @@ function refreshPage() {
   
   
  
+  
 
 }
 					isGameOver = true;
@@ -284,6 +290,7 @@ function refreshPage() {
 					setTimeout(playSuccessSound, 200);
 					game.classList.add('disabled-div');
 					keyboardInput = false;
+					control.style.pointerEvents = 'all';
 				} else if (currentRow < 5) {
 					flipTile();
 					currentRow++;
@@ -298,6 +305,8 @@ function refreshPage() {
 					keyboardInput = false;
 					setTimeout(playLoseSound, 1000);
 					backgroundMusic.pause();
+					control.style.pointerEvents = 'all';
+
 
 
 
@@ -566,13 +575,25 @@ const createWinnerDiv = (rowNumber) => {
 
 	const header = document.createElement('h3');
 	const rowWord = convertToKurdishWord(`${rowNumber}`);
-	header.textContent = `پیرۆزە! توانیت بە ` + rowWord + ` هەڵهێنان براوە بیت! وشەکە بریتیی بوو لە ` + word + ` `;
+	var rowWordSpan = document.createElement('span');
+var wordSpan = document.createElement('span');
+rowWordSpan.classList.add('bold');
+wordSpan.classList.add('bold');
+rowWordSpan.textContent = rowWord;
+wordSpan.textContent = word;
+header.innerHTML = `پیرۆزە! توانیت بە ${rowWordSpan.outerHTML} هەڵهێنان براوە بیت! وشەکە بریتیی بوو لە ${wordSpan.outerHTML} `;
+div.appendChild(header);
+	
+	const control= document.querySelector('.control');
+
 
 	div.appendChild(header);
-	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain2">دووبارە یاری بکە</button> <button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
+	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button> <button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
 
-	// Append the refresh button HTML to the div
-	div.innerHTML += refreshButtonHtml;
+	
+	setTimeout(() => {
+		control.innerHTML += refreshButtonHtml;
+	}, 2500);
 
 
 	return div;
@@ -581,17 +602,25 @@ const createWinnerDiv = (rowNumber) => {
 const createLoserDiv = (rowNumber) => {
 	backgroundMusic.pause();
 	const div = document.createElement('div');
-	div.classList.add('loser');
+	div.classList.add('winner');
 	const closeButton = document.createElement('span');
 	div.appendChild(closeButton);
 
 	const header = document.createElement('h3');
-	header.textContent = 'یارییەکە کۆتایی هات وشەکە بریتی بوو لە ' + word;
-	div.appendChild(header);
-	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button><button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
+var wordSpan = document.createElement('span');
+wordSpan.classList.add('bold');
+wordSpan.textContent = word;
+header.textContent = 'یارییەکە کۆتایی هات وشەکە بریتی بوو لە ';
+header.appendChild(wordSpan);
+div.appendChild(header);
 
-	// Append the refresh button HTML to the div
-	div.innerHTML += refreshButtonHtml;
+
+	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button><button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
+	const control= document.querySelector('.control');
+
+	setTimeout(() => {
+		control.innerHTML += refreshButtonHtml;
+	}, 2500);
 
 	return div;
 
@@ -599,6 +628,7 @@ const createLoserDiv = (rowNumber) => {
 
 
 function refreshPage() {
+control.innerHTML = '';
 	game.classList.remove('disabled-div');
 	playAgainSound();
 	setTimeout(() => {
@@ -913,8 +943,3 @@ function setCookie(name, value, days) {
 	  });
 	}
   }
-  
-  // Call applySfxSettings initially to apply the sound effects settings
-  
-
-  
