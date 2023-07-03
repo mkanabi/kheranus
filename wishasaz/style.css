@@ -606,6 +606,7 @@ input:checked + .slider:before {
 	color: white;
 	transition: 0.2s
 }
+
 .playagain:active {
 	background: #ff0707;
 	color: white;

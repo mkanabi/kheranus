@@ -556,6 +556,8 @@ toggleButton.addEventListener('click', function() {
   }
 });
 function seeMeaning() {
+	playButtonSound()	
+
 	// Predefined variable
   
 	// Construct the URL with the variable
@@ -628,6 +630,7 @@ div.appendChild(header);
 
 
 function refreshPage() {
+	playButtonSound()	
 control.innerHTML = '';
 	game.classList.remove('disabled-div');
 	playAgainSound();
