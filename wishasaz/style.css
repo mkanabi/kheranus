@@ -584,10 +584,10 @@ input:checked + .slider:before {
 	display: flex;
 	justify-content: space-between;
 	width: 100%;
-	
 	max-width: 320px;
-	
-	padding-top: 2px
+	margin-top: 2px;
+	z-index: 9999;
+
 }
 
 .playagain {
@@ -598,7 +598,8 @@ input:checked + .slider:before {
 	font-size: 16px;
 	padding: 5px 20px;
 	border-radius: 15px;
-	width: 50%
+	width: 50%;
+
 }
 
 .playagain:hover {
@@ -624,6 +625,7 @@ input:checked + .slider:before {
 	width: 48%;
 	padding-left: 5%;
 	padding-right: 5%;
+	z-index: 9999;
 	text-align: center;
 }
 
@@ -680,13 +682,15 @@ input:checked + .slider:before {
 }
 
 @media (max-width: 700px) {
-	.cont{
+	.cont, .control{
 		margin-top: 10px;
 		display: flex;
 		justify-content: space-between;
 		width: 70%;
 		max-width: 250px;
-		padding-top: 2px
+		padding-top: 2px;
+		z-index: 9999;
+
 	}
   }
   
