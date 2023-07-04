@@ -689,7 +689,7 @@ input:checked + .slider:before {
 		width: 70%;
 		max-width: 250px;
 		padding-top: 2px;
-		z-index: 9999;
+		z-index: 9998;
 
 	}
   }
