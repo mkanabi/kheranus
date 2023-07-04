@@ -7,28 +7,48 @@ const messageDisplay2 = document.querySelector('.remessage');
 const game = document.querySelector('.game');
 const cbut = document.querySelector('.cbut');
 const control = document.querySelector('.control');
-
+const level = document.querySelector('.level');
 
 
 
 const fetchRandomWord = async () => {
-	const response = await fetch('dic/dictionary.txt');
-	const dictionaryText = await response.text();
-	const dictionaryArray = dictionaryText.split('\n').filter(word => word.trim() !== '');
-
-	if (dictionaryArray.length > 0) {
+	const ratingInputs = document.querySelectorAll('input[name="star-radio"]');
+	let selectedRating = 1; // Default rating is 1
+  
+	// Find the selected rating
+	for (const input of ratingInputs) {
+	  if (input.checked) {
+		selectedRating = input.value.split('-')[1];
+		break;
+	  }
+	}
+  
+	const fileName = `${selectedRating}.txt`; // Construct the file name
+  
+	try {
+	  const response = await fetch(`dic/${fileName}`);
+	  const dictionaryText = await response.text();
+	  const dictionaryArray = dictionaryText.split('\n').filter(word => word.trim() !== '');
+  
+	  if (dictionaryArray.length > 0) {
 		const randomIndex = Math.floor(Math.random() * dictionaryArray.length);
 		const randomWord = dictionaryArray[randomIndex];
-		console.log(randomWord)
+		console.log(randomWord);
 		return {
-			word: randomWord,
-			details: ''
+		  word: randomWord,
+		  details: ''
 		};
-	} else {
+	  } else {
 		throw new Error('Dictionary is empty.');
+	  }
+	} catch (error) {
+	  console.error(error);
 	}
-};
+  };
+  
+  // Add event listener to rating inputs
 
+  
 
 let word;
 let details;
@@ -224,17 +244,68 @@ function disableKeyboardInput(event) {
 
 const checkRow = async () => {
 	playButtonSound()
+
 	if (rowDone === true) {
 		rowDone = false;
-		triggerHapticFeedback();
-		const guess = guessRow[currentRow].join('');
-		if (currentTile > 4) {
 
-			checkWordInDictionary(guess);
+		triggerHapticFeedback()
+		const guess = guessRow[currentRow].join('');
+		const trimmedGuess = guess.trim();
+		const trimmedWord = word.trim();
+
+		if (currentTile > 4) {
 			const existsInDictionary = await checkWordInDictionary(guess);
+			console.log(existsInDictionary);
 			if (existsInDictionary) {
-				if (word == guess) {
-					flipTile();
+				console.log('guess is === ' + guess)
+				console.log('word is === ' + word)
+				console.log(trimmedWord === trimmedGuess)
+				if (trimmedWord === trimmedGuess) {
+						flipTile()
+						showMessage('نایابە')
+						console.log('word is correct')
+										isGameOver = true;
+										isGameWon = true;
+										const winnerDiv = createWinnerDiv(currentRow);
+										document.body.appendChild(winnerDiv);
+										setTimeout(playSuccessSound, 200);
+										game.classList.add('disabled-div');
+										keyboardInput = false;
+										control.style.pointerEvents = 'all';
+									} else if (currentRow < 5) {
+										flipTile();
+										currentRow++;
+										currentTile = 0;
+										showMessage('وشەیەکی تر هەڵبژێرە');
+									} else if (currentRow <= 5) {
+										flipTile();
+										const loserDiv = createLoserDiv();
+										document.body.appendChild(loserDiv);
+										game.classList.add('disabled-div');
+										playLoseSound();
+										keyboardInput = false;
+										setTimeout(playLoseSound, 1000);
+										backgroundMusic.pause();
+										control.style.pointerEvents = 'all';
+					
+					
+		
+					
+									}
+					
+								} else {
+									showMessage('ئەم وشەیە لە فەرهەنگدا نییە');
+					
+								}
+					
+							}
+						}
+						rowDone = true
+					
+					}
+
+				
+
 function refreshPage() {
   // Clear user inputs
   guessRow.forEach((guessRow, guessRowIndex) => {
@@ -283,47 +354,6 @@ function refreshPage() {
   
 
 }
-					isGameOver = true;
-					isGameWon = true;
-					const winnerDiv = createWinnerDiv(currentRow);
-					document.body.appendChild(winnerDiv);
-					setTimeout(playSuccessSound, 200);
-					game.classList.add('disabled-div');
-					keyboardInput = false;
-					control.style.pointerEvents = 'all';
-				} else if (currentRow < 5) {
-					flipTile();
-					currentRow++;
-					currentTile = 0;
-					showMessage('وشەیەکی تر هەڵبژێرە');
-				} else if (currentRow <= 5) {
-					flipTile();
-					const loserDiv = createLoserDiv();
-					document.body.appendChild(loserDiv);
-					game.classList.add('disabled-div');
-					playLoseSound();
-					keyboardInput = false;
-					setTimeout(playLoseSound, 1000);
-					backgroundMusic.pause();
-					control.style.pointerEvents = 'all';
-
-
-
-
-
-				}
-
-			} else {
-				showMessage('ئەم وشەیە لە فەرهەنگدا نییە');
-
-			}
-
-		}
-	}
-	rowDone = true
-
-}
-
 
 
 
@@ -423,7 +453,7 @@ const checkWordInDictionary = async (word) => {
 
 
 window.onload = function() {
-	myDiv.classList.remove('disabled-div');
+	initializeToggleStates();
 	
 };
 
@@ -470,10 +500,26 @@ function showAbout() {
 
 }
 
+function showLevel() {
+	keyboardInput = false;
+	triggerHapticFeedback()
+	level.style.display = 'block';
+	myDiv.classList.add('disabled-div');
+	level.style.pointerEvents = 'all';
+	keyboardInput = false;
+
+}
+
 function hideAbout() {
 	keyboardInput = true;
 	triggerHapticFeedback()
 	about.style.display = 'none';
+	myDiv.classList.remove('disabled-div');
+}
+function hideLevel() {
+	keyboardInput = true;
+	triggerHapticFeedback()
+	level.style.display = 'none';
 	myDiv.classList.remove('disabled-div');
 }
 
@@ -569,6 +615,7 @@ function seeMeaning() {
   }
 
 const createWinnerDiv = (rowNumber) => {
+	console.log('createWinnerDiv');
 	backgroundMusic.pause();
 	const div = document.createElement('div');
 	div.classList.add('winner');
@@ -602,6 +649,7 @@ div.appendChild(header);
 };
 
 const createLoserDiv = (rowNumber) => {
+	console.log('createLoserDiv');
 	backgroundMusic.pause();
 	const div = document.createElement('div');
 	div.classList.add('winner');
@@ -679,17 +727,21 @@ control.innerHTML = '';
 	// Enable keyboard input
 	keyboardInput = true;
 	document.removeEventListener('keydown', disableKeyboardInput);
-  
-	// Fetch new random word
 	(async () => {
-	  try {
-		const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
-		word = fetchedWord;
-		details = fetchedDetails;
-	  } catch (error) {
-		console.error('Error fetching random word:', error.message);
-	  }
+		try {
+			const {
+				word: fetchedWord,
+				details: fetchedDetails
+			} = await fetchRandomWord();
+			word = fetchedWord;
+			details = fetchedDetails;
+		} catch (error) {
+			console.error('Error fetching random word:', error.message);
+		}
 	})();
+
+
+
   }
 
 
@@ -923,8 +975,6 @@ function setCookie(name, value, days) {
   }
   
   // Call the initializeToggleStates function when the page is loaded
-  window.onload = initializeToggleStates;
- 
 
   function applySfxSettings() {
 	var toggleButton = document.getElementById("toggleSfx");
@@ -945,4 +995,10 @@ function setCookie(name, value, days) {
 		}
 	  });
 	}
+  }
+
+
+  const ratingInputs = document.querySelectorAll('input[name="star-radio"]');
+  for (const input of ratingInputs) {
+	input.addEventListener('change', refreshPage);
   }
