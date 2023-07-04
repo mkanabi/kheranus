@@ -9,8 +9,6 @@ const cbut = document.querySelector('.cbut');
 const control = document.querySelector('.control');
 const level = document.querySelector('.level');
 
-
-
 const fetchRandomWord = async () => {
 	const ratingInputs = document.querySelectorAll('input[name="star-radio"]');
 	let selectedRating = 1; // Default rating is 1
@@ -18,11 +16,11 @@ const fetchRandomWord = async () => {
 	// Find the selected rating
 	for (const input of ratingInputs) {
 	  if (input.checked) {
-		selectedRating = input.value.split('-')[1];
+		selectedRating = parseInt(input.value);
 		break;
 	  }
 	}
-  
+	console.log(selectedRating);
 	const fileName = `${selectedRating}.txt`; // Construct the file name
   
 	try {
@@ -47,24 +45,33 @@ const fetchRandomWord = async () => {
   };
   
   // Add event listener to rating inputs
-
-  
-
-let word;
-let details;
-
-(async () => {
-	try {
-		const {
-			word: fetchedWord,
-			details: fetchedDetails
-		} = await fetchRandomWord();
+  const ratingInputs = document.querySelectorAll('input[name="star-radio"]');
+  for (const input of ratingInputs) {
+	input.addEventListener('change', async () => {
+		setTimeout(hideLevel, 500);
+	  try {
+		const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
 		word = fetchedWord;
 		details = fetchedDetails;
-	} catch (error) {
+	  } catch (error) {
 		console.error('Error fetching random word:', error.message);
+	  }
+	});
+  }
+  
+  let word;
+  let details;
+  
+  (async () => {
+	try {
+	  const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
+	  word = fetchedWord;
+	  details = fetchedDetails;
+	} catch (error) {
+	  console.error('Error fetching random word:', error.message);
 	}
-})();
+  })();
+  
 
 
 const keys = [
@@ -199,21 +206,39 @@ const addLetter = (key, isKeyboardInput = false) => {
 	
 };
 
-const handleKeyPress = (event) => {
-	if (keyboardInput === false) {
-		return
-	}
-	const key = event.key;
+let enterPressed = false;
 
-	if (key === 'Enter') {
-		checkRow();
-	} else if (key === 'Backspace') {
-		deleteLetter();
-	} else {
-		addLetter(key, true);
-	}
+const handleKeyPress = (event) => {
+  if (keyboardInput === false) {
+    return;
+  }
+
+  const key = event.key;
+
+  if (key === 'Enter') {
+    if (enterPressed) {
+      event.preventDefault(); // Prevent Enter key from performing its default action
+      return;
+    }
+    enterPressed = true;
+    checkRow();
+  } else if (key === 'Backspace') {
+    if (enterPressed) {
+      event.preventDefault(); // Prevent Backspace key from performing its default action
+      return;
+    }
+    deleteLetter();
+  } else {
+    addLetter(key, true);
+  }
 };
 
+// Reset enterPressed flag when key is released
+document.addEventListener('keyup', (event) => {
+  if (event.key === 'Enter') {
+    enterPressed = false;
+  }
+});
 
 
 
@@ -261,6 +286,7 @@ const checkRow = async () => {
 				console.log('word is === ' + word)
 				console.log(trimmedWord === trimmedGuess)
 				if (trimmedWord === trimmedGuess) {
+					incrementGameCounter();
 						flipTile()
 						showMessage('نایابە')
 						console.log('word is correct')
@@ -272,12 +298,17 @@ const checkRow = async () => {
 										game.classList.add('disabled-div');
 										keyboardInput = false;
 										control.style.pointerEvents = 'all';
+										const winner= document.querySelector('.winner');
+										setTimeout(() => {
+											winner.remove();
+										}, 6000);
 									} else if (currentRow < 5) {
 										flipTile();
 										currentRow++;
 										currentTile = 0;
 										showMessage('وشەیەکی تر هەڵبژێرە');
 									} else if (currentRow <= 5) {
+										incrementGameCounter();
 										flipTile();
 										const loserDiv = createLoserDiv();
 										document.body.appendChild(loserDiv);
@@ -287,9 +318,13 @@ const checkRow = async () => {
 										setTimeout(playLoseSound, 1000);
 										backgroundMusic.pause();
 										control.style.pointerEvents = 'all';
-					
-					
-		
+										const loser = document.querySelector('.loser');
+										const winner= document.querySelector('.winner');
+
+										setTimeout(() => {
+											loser.remove();
+											winner.remove();
+										}, 6000);
 					
 									}
 					
@@ -306,55 +341,11 @@ const checkRow = async () => {
 
 				
 
-function refreshPage() {
-  // Clear user inputs
-  guessRow.forEach((guessRow, guessRowIndex) => {
-    guessRow.forEach((guess, guessIndex) => {
-      const tile = document.getElementById('guessRow-' + guessRowIndex + '-tile-' + guessIndex);
-      tile.textContent = '';
-      guessRow[guessIndex] = '';
-      tile.setAttribute('data', '');
-      tile.classList.remove('flip', 'green', 'yellow');
-	  });
-  });
 
-  // Reset game variables
-  currentRow = 0;
-  currentTile = 0;
-  isGameOver = false;
-  isGameWon = false;
-  keyboardInput = true;
-  rowDone = true;
-
-  // Remove winner and loser divs if they exist
-  const winnerDiv = document.querySelector('.winner');
-  const loserDiv = document.querySelector('.loser');
-  if (winnerDiv) {
-    winnerDiv.remove();
-  }
-  if (loserDiv) {
-    loserDiv.remove();
-  }
-
-  // Remove color classes from keys
-  keys.forEach(function (key) {
-    const buttonElement = document.getElementById(key);
-    buttonElement.classList.remove('green', 'yellow');
-  });
-
-  // Clear message display
-  messageDisplay.innerHTML = '';
-
-  // Enable keyboard input
-  keyboardInput = true;
-  document.removeEventListener('keydown', disableKeyboardInput);
-  
-  
- 
-  
-
-}
-
+for (const input of ratingInputs) {
+	input.addEventListener('change', () => {
+	  refreshPage();
+	});}
 
 
 let isDisplayingMessage = false;
@@ -388,6 +379,7 @@ const addColorToKey = (letter, color) => {
 		additionalKey.classList.add(color);
 	  }else{
 		const key = document.getElementById(letter);
+		console.log(key);
 		key.classList.add(color);
 	}
 	
@@ -465,29 +457,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
   
 
-  
-function hidePopup() {
-	playAgainSound()
-setTimeout(() => {
-	playBackgroundMusic();
-}, 1000);	
+  function hidePopup() {
+	animateLogo();
+	playAgainSound();
+	setTimeout(() => {
+	  playBackgroundMusic();
+	}, 1000);
 	keyboardInput = true;
-	triggerHapticFeedback()
-	document.getElementsByClassName('popup')[0].style.display = 'none';
+	triggerHapticFeedback();
+	const popup = document.getElementsByClassName('popup')[0];
+	popup.classList.add('hide');
+	setTimeout(() => {
+	  popup.style.display = 'none';
+	  popup.classList.remove('show');
+
+	}, 500);
 	myDiv.classList.remove('disabled-div');
-
-}
-
-
-function showPopup() {
+  }
+  
+  function showPopup() {
 	keyboardInput = false;
-	triggerHapticFeedback()
-	document.getElementsByClassName('popup')[0].style.display = 'block';
-	document.getElementsByClassName('popup')[0].classList.add('show');
+	triggerHapticFeedback();
+	const popup = document.getElementsByClassName('popup')[0];
+	popup.style.display = 'block';
 	myDiv.classList.add('disabled-div');
-	popup.style.pointerEvents = 'all';
-
-}
+	popup.classList.remove('hide');
+	setTimeout(() => {
+	  popup.classList.add('show');
+	}, 100);
+  }
+  
+  
 
 function showAbout() {
 	keyboardInput = false;
@@ -497,31 +497,41 @@ function showAbout() {
 	myDiv.classList.add('disabled-div');
 	about.style.pointerEvents = 'all';
 	keyboardInput = false;
+	about.classList.remove('out');
+	about.classList.add('in');
 
 }
 
 function showLevel() {
 	keyboardInput = false;
-	triggerHapticFeedback()
-	level.style.display = 'block';
+	triggerHapticFeedback();
 	myDiv.classList.add('disabled-div');
 	level.style.pointerEvents = 'all';
+	level.style.display = 'block'; // Show the level element
 	keyboardInput = false;
+	level.classList.remove('out');
+	level.classList.add('in');
+}
+
+function hideLevel() {
+	keyboardInput = true;
+	triggerHapticFeedback()
+	myDiv.classList.remove('disabled-div');
+	level.classList.add('out');
+	level.classList.remove('in');
 
 }
+
+
 
 function hideAbout() {
 	keyboardInput = true;
 	triggerHapticFeedback()
-	about.style.display = 'none';
 	myDiv.classList.remove('disabled-div');
+	about.classList.add('out');
+	ab.classList.remove('in');
 }
-function hideLevel() {
-	keyboardInput = true;
-	triggerHapticFeedback()
-	level.style.display = 'none';
-	myDiv.classList.remove('disabled-div');
-}
+
 
 const tipsy = document.createElement('p');
 
@@ -621,7 +631,6 @@ const createWinnerDiv = (rowNumber) => {
 	div.classList.add('winner');
 	const closeButton = document.createElement('span');
 	div.appendChild(closeButton);
-
 	const header = document.createElement('h3');
 	const rowWord = convertToKurdishWord(`${rowNumber}`);
 	var rowWordSpan = document.createElement('span');
@@ -633,7 +642,6 @@ wordSpan.textContent = word;
 header.innerHTML = `پیرۆزە! توانیت بە ${rowWordSpan.outerHTML} هەڵهێنان براوە بیت! وشەکە بریتیی بوو لە ${wordSpan.outerHTML} `;
 div.appendChild(header);
 	
-	const control= document.querySelector('.control');
 
 
 	div.appendChild(header);
@@ -666,10 +674,10 @@ div.appendChild(header);
 
 
 	const refreshButtonHtml = '<button onclick="refreshPage()" class="playagain">دووبارە یاری بکە</button><button onclick="seeMeaning()" class="seemeaning">مانای وشەکە ببینە</button>';
-	const control= document.querySelector('.control');
 
 	setTimeout(() => {
 		control.innerHTML += refreshButtonHtml;
+		control.style.pointerEvents = 'all';
 	}, 2500);
 
 	return div;
@@ -678,13 +686,20 @@ div.appendChild(header);
 
 
 function refreshPage() {
+	animateLogo();
+	var userStatus =  getGameCounter();
+	console.log(userStatus);
+	if (userStatus === "1"&& userStatus === "10"&& userStatus === "50") {
+	  showLevel();
+	}
+
 	playButtonSound()	
 control.innerHTML = '';
 	game.classList.remove('disabled-div');
 	playAgainSound();
 	setTimeout(() => {
-		backgroundMusic.play();	
-	}, 1000);
+		playBackgroundMusic()
+		}, 1000);
 
 	// Clear user inputs
 	guessRow.forEach((guessRow, guessRowIndex) => {
@@ -727,19 +742,6 @@ control.innerHTML = '';
 	// Enable keyboard input
 	keyboardInput = true;
 	document.removeEventListener('keydown', disableKeyboardInput);
-	(async () => {
-		try {
-			const {
-				word: fetchedWord,
-				details: fetchedDetails
-			} = await fetchRandomWord();
-			word = fetchedWord;
-			details = fetchedDetails;
-		} catch (error) {
-			console.error('Error fetching random word:', error.message);
-		}
-	})();
-
 
 
   }
@@ -953,6 +955,34 @@ function setCookie(name, value, days) {
 	}
 	return null;
   }
+
+  function checkUserStatus() {
+	var firstTimePlayerCookie = getCookie("firstTimePlayer");
+	var gameCounterCookie = getCookie("gameCounter");
+	
+	if (firstTimePlayerCookie === null) {
+	  // New player, set the firstTimePlayer cookie and initialize the game counter
+	  setCookie("firstTimePlayer", "true", 365);
+	  setCookie("gameCounter", "0", 365);
+	  return "newPlayer";
+	} else {
+	  if (gameCounterCookie === null) {
+		// Returning player without a game counter, initialize the game counter
+		setCookie("gameCounter", "0", 365);
+	  }
+	  return "returningPlayer";
+	}
+  }
+  
+  // Function to increment the game counter
+  function incrementGameCounter() {
+	var gameCounterCookie = getCookie("gameCounter");
+	
+	if (gameCounterCookie !== null) {
+	  var gameCounter = parseInt(gameCounterCookie, 10);
+	  setCookie("gameCounter", (gameCounter + 1).toString(), 365);
+	}
+  }
   
   // Function to handle the toggle state change
   function handleToggleChange(toggleId) {
@@ -968,11 +998,22 @@ function setCookie(name, value, days) {
 	  var toggleId = toggle.getAttribute("id");
 	  var toggleState = getCookie(toggleId);
 	  if (toggleState !== null) {
-		toggle.checked = (toggleState === "true");
+		toggle.checked = toggleState === "true";
 	  }
 	}
-	applySfxSettings()
+  
+
+
+	var userStatus = checkUserStatus();
+	if (userStatus === "newPlayer") {
+	  showPopup();
+	} else if (userStatus === "returningPlayer") {
+	  showLevel();
+	}
+	
+	applySfxSettings();
   }
+  
   
   // Call the initializeToggleStates function when the page is loaded
 
@@ -998,7 +1039,18 @@ function setCookie(name, value, days) {
   }
 
 
-  const ratingInputs = document.querySelectorAll('input[name="star-radio"]');
-  for (const input of ratingInputs) {
-	input.addEventListener('change', refreshPage);
-  }
+	// Function to get the value of the game counter from the cookie
+	function getGameCounter() {
+		var gameCounterCookie = getCookie("gameCounter");
+		
+		if (gameCounterCookie !== null) {
+		  return parseInt(gameCounterCookie, 10);
+		}
+		
+		return 0; // Default value if the cookie is not found
+	  }
+
+	  function animateLogo() {
+		var titleElement = document.getElementById('title');
+		titleElement.classList.add('logo-animation');
+	  }

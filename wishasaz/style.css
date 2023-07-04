@@ -220,10 +220,28 @@ span{
 	z-index: 9999;
 	text-align: center;
 	border-radius: 50px;
-	padding: 25px
+	padding: 25px;
+		/* Animation */
+		animation-duration: 0.5s;
+		animation-fill-mode: both;
+		animation-timing-function: ease-in-out;
 }
 
+/* In Animation */
+.about.in {
+	display: block;
+	animation-name: popIn;
+  }
+  
+  .about.out {
+	animation-name: popOut;
+  }
+
+
+
+
 .level {
+	/* Existing styles */
 	font-family: 'rudawregular2';
 	position: fixed;
 	display: none;
@@ -241,8 +259,46 @@ span{
 	z-index: 9999;
 	text-align: center;
 	border-radius: 50px;
-	padding: 25px
-}
+	padding: 25px;
+  
+	/* Animation */
+	animation-duration: 0.5s;
+	animation-fill-mode: both;
+	animation-timing-function: ease-in-out;
+  }
+  
+  /* In Animation */
+  .level.in {
+	display: block;
+	animation-name: popIn;
+  }
+  
+  @keyframes popIn {
+	from {
+	  opacity: 0;
+	  transform: translate(-50%, -50%) scale(0.5);
+	}
+	to {
+	  opacity: 1;
+	  transform: translate(-50%, -50%) scale(1);
+	}
+  }
+  
+  /* Out Animation */
+  .level.out {
+	animation-name: popOut;
+  }
+  
+  @keyframes popOut {
+	from {
+	  opacity: 1;
+	  transform: translate(-50%, -50%) scale(1);
+	}
+	to {
+	  opacity: 0;
+	  transform: translate(-50%, -50%) scale(0.5);
+	}
+  }
 
 .level-heading{
 	font-family: 'rudawregular2';
@@ -287,7 +343,9 @@ span{
 	padding: 20px;
 	padding-top: 13px
 }
+
 .popup {
+	/* Existing styles */
 	display: none;
 	pointer-events: all;
 	position: fixed;
@@ -305,8 +363,24 @@ span{
 	border-radius: 30px;
 	padding-bottom: 70px;
 	padding-right: 0px;
-	
+  
+	/* Animation */
+	transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+	opacity: 0;
+	transform: translate(-50%, -50%) scale(0.5);
   }
+  
+  .popup.show {
+	opacity: 1;
+	transform: translate(-50%, -50%) scale(1);
+  }
+  
+
+  .popup.hide {
+	opacity: 0;
+	transform: translate(-50%, -50%) scale(0.5);
+  }
+  
   
   @media (max-width: 700px) {
 	.popup {
@@ -358,14 +432,50 @@ span{
 }
 
 
-  #title {
-    order: 2;
+#title {
+	order: 2;
+	position: relative;
+	z-index: 0;
   }
   #title img {
 	margin-top: 20px;
-    width: 110px; /* Adjust the desired width of the image */
-    height: auto; /
+	width: 110px;
+	height: auto;
   }
+
+  .logo-animation {
+	animation: logoAnimation 3s forwards;
+  }
+
+  @keyframes logoAnimation {
+	0% {
+	  left: 0;
+	  rotate: 0deg;
+	  scale: 1;
+	}
+	25% {
+	rotate: 10deg;
+	}
+	50% {
+	rotate: -10deg;
+	  left: 30%;
+	  transform: translateX(-50%);
+	  transform: translateY(30%);
+	  scale: 1.4;
+
+	}
+	100% {
+		scale: 1;
+
+	  left: 0;
+	  rotate: 0deg;
+
+
+	}
+  }
+
+
+
   .nav__links {
     display: none;
   }
