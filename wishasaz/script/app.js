@@ -743,6 +743,19 @@ control.innerHTML = '';
 	keyboardInput = true;
 	document.removeEventListener('keydown', disableKeyboardInput);
 
+	  
+	(async () => {
+		try {
+		  const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
+		  word = fetchedWord;
+		  details = fetchedDetails;
+		} catch (error) {
+		  console.error('Error fetching random word:', error.message);
+		}
+	  })();
+	  
+	
+
 
   }
 
