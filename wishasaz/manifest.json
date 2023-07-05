@@ -2,8 +2,8 @@
   "background_color": "#00111e",
   "theme_color": "#00111e",
   "description": "بزانە کوردییەکەت چەند باشە لەڕێگەی ئەم یارییە",
-  "dir": "ltr",
-  "display": "standalone",
+  "dir": "rtl",
+  "display": "fullscreen",
   "name": "وشەساز",
   "orientation": "portrait",
   "scope": "https://kanabi.me/wishasaz",
@@ -488,7 +488,26 @@
       "description": ""
     }
   ],
-  "iarc_rating_id": "ANY",
+  "iarc_rating_id": "3+",
   "prefer_related_applications": false,
-  "lang": "ku"
+  "lang": "ku",
+  "display_override": [
+    "window-controls-overlay",
+    "fullscreen"
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.midient.kurdivia&amp;hl=ar",
+      "id": "com.midient.kurdivia"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/us/app/kurdivia/id1590670807",
+      "id": "1590670807"
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 350
+  }
 }
