@@ -1,40 +1,37 @@
-// Define a unique version for your service worker
-const version = 'v1';
+const CACHE_NAME = 'cool-cache';
 
-// Install the service worker
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(version).then((cache) => {
-      return cache.addAll([
-        '/',
-        '/index.html',
-        // Add other URLs or assets to cache
-      ]);
-    })
-  );
+// Add whichever assets you want to pre-cache here:
+const PRECACHE_ASSETS = [
+    '/assets/',
+    '/src/'
+]
+
+// Listener for the install event - pre-caches our assets list on service worker install.
+self.addEventListener('install', event => {
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        cache.addAll(PRECACHE_ASSETS);
+    })());
 });
 
-// Activate the service worker and clean up old caches
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.filter((cacheName) => {
-          // Delete outdated caches that don't match the current version
-          return cacheName.startsWith('v') && cacheName !== version;
-        }).map((cacheName) => {
-          return caches.delete(cacheName);
-        })
-      );
-    })
-  );
-});
 
-// Intercept fetch requests and serve cached assets
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
-    })
-  );
+self.addEventListener('activate', event => {
+  event.waitUntil(clients.claim());
+});
+self.addEventListener('fetch', event => {
+  event.respondWith(async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      // match the request to our cache
+      const cachedResponse = await cache.match(event.request);
+
+      // check if we got a valid response
+      if (cachedResponse !== undefined) {
+          // Cache hit, return the resource
+          return cachedResponse;
+      } else {
+        // Otherwise, go to the network
+          return fetch(event.request)
+      };
+  });
 });
