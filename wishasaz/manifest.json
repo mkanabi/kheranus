@@ -1,6 +1,6 @@
 {
   "background_color": "#00111e",
-  "theme_color": "00111E",
+  "theme_color": "#00111e",
   "description": "بزانە کوردییەکەت چەند باشە لەڕێگەی ئەم یارییە",
   "dir": "ltr",
   "display": "standalone",
@@ -9,7 +9,6 @@
   "scope": "https://kanabi.me/wishasaz",
   "short_name": "وشەساز",
   "start_url": "https://kanabi.me/wishasaz",
-  "theme_color": "#ffffff",
   "categories": [
     "entertainment",
     "games",
@@ -31,8 +30,6 @@
     {
       "src": "img/screenshots/5.png"
     }
-
-
   ],
   "icons": [
     {
