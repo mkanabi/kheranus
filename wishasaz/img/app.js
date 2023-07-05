@@ -48,6 +48,8 @@ const fetchRandomWord = async () => {
   const ratingInputs = document.querySelectorAll('input[name="star-radio"]');
   for (const input of ratingInputs) {
 	input.addEventListener('change', async () => {
+		selectedRating = parseInt(input.value);
+		setChosenRating(selectedRating);
 		setTimeout(hideLevel, 500);
 	  try {
 		const { word: fetchedWord, details: fetchedDetails } = await fetchRandomWord();
@@ -58,6 +60,7 @@ const fetchRandomWord = async () => {
 	  }
 	});
   }
+ 
   
   let word;
   let details;
@@ -322,7 +325,6 @@ const checkRow = async () => {
 										const winner= document.querySelector('.winner');
 
 										setTimeout(() => {
-											loser.remove();
 											winner.remove();
 										}, 6000);
 					
@@ -540,18 +542,19 @@ const tipsy = document.createElement('p');
 function showTip() {
 	triggerHapticFeedback();
 
-	if (currentRow >= 3) {
+	if (currentRow >= 2) {
 		playTipSound();
+		wordtrim = word.trim();
 		if (currentRow === 2) {
-			tipsy.textContent = word.slice(0, 1) + "*".repeat(word.length - 1);
+			tipsy.textContent = wordtrim.slice(0, 1) + "*".repeat(word.length - 2);
 		} else if (currentRow === 3) {
-			tipsy.textContent = word.slice(0, 2) + "*".repeat(word.length - 2);
+			tipsy.textContent = wordtrim.slice(0, 2) + "*".repeat(word.length - 3);
 		} else if (currentRow === 4) {
-			tipsy.textContent = word.slice(0, 3) + "*".repeat(word.length - 3);
+			tipsy.textContent = wordtrim.slice(0, 3) + "*".repeat(word.length - 4);
 		} else if (currentRow === 5) {
-			tipsy.textContent = word.slice(0, 4) + "*".repeat(word.length - 4);
+			tipsy.textContent = wordtrim.slice(0, 4) + "*".repeat(word.length - 5);
 		} else {
-			tipsy.textContent = word;
+			tipsy.textContent = wordtrim;
 		}
 		tip.style.display = 'block';
 		myDiv.classList.add('disabled-div');
@@ -559,7 +562,7 @@ function showTip() {
 		tip.append(tipsy);
 	} else {
 		playNoTipSound();
-		tipsy.textContent = 'لەدوای سێ هەوڵدان، دەتوانی بیرۆکەیەک لەسەر وشەکە وەربگری چەند پیتێکی یەکەمی وشەکە دەبینیت بەپێی ژمارەی هەوڵدانەکانت';
+		tipsy.textContent = 'لەدوای دوو هەوڵدان، دەتوانی بیرۆکەیەک لەسەر وشەکە وەربگری چەند پیتێکی یەکەمی وشەکە دەبینیت بەپێی ژمارەی هەوڵدانەکانت';
 		tip.style.display = 'block';
 		myDiv.classList.add('disabled-div');
 		tip.style.pointerEvents = 'all';
@@ -691,9 +694,8 @@ function refreshPage() {
 	animateLogo();
 	var userStatus =  getGameCounter();
 	//(userStatus);
-	if (userStatus === "1"&& userStatus === "10"&& userStatus === "50") {
-	  showLevel();
-	}
+	
+	console.log(userStatus);
 
 	playButtonSound()	
 control.innerHTML = '';
@@ -738,8 +740,7 @@ control.innerHTML = '';
 	  buttonElement.classList.remove('green', 'yellow','grey');
 	});
   
-	// Clear message display
-	messageDisplay.innerHTML = '';
+
   
 	// Enable keyboard input
 	keyboardInput = true;
@@ -759,6 +760,32 @@ control.innerHTML = '';
 	
 
 
+	  if (userStatus === 1 ){
+		console.log("1 reached");
+		showLevel();
+	  }
+	  if (userStatus % 10 === 0){
+		  showLevel();
+		}
+  
+	  if(userStatus === 50) {
+		  showMessage("پیرۆزە! زیاتر لە پەنجا یاریت تەواو کرد!");
+	  }
+  
+	  if(userStatus === 2) {
+		  showMessage("سێیەم یاری! بەهیوای بەختێکی باش");
+	  }
+	  if(userStatus === 8) {
+		  showMessage("هەشتەم یاری! زۆر سوپاس!");
+	  }
+  
+	  if(userStatus === 100) {
+		  showMessage("پیرۆزە!زیاتر لە سەد یاریت تەواو کرد!");
+	  }
+	  if(userStatus === 500) {
+		  showMessage("پیرۆزە!زیاتر لە پێنچ سەد یاریت تەواو کرد!");
+	  }
+  
   }
 
 
@@ -946,9 +973,7 @@ function playSuccessSound() {
   
   // Play the background music initially
   
-
-
-  // Function to set a cookie with a given name, value, and expiration date
+// Function to set a cookie with a given name, value, and expiration date
 function setCookie(name, value, days) {
 	var expires = "";
 	if (days) {
@@ -970,7 +995,17 @@ function setCookie(name, value, days) {
 	}
 	return null;
   }
-
+  
+  // Function to set the chosen rating in a cookie
+  function setChosenRating(rating) {
+	setCookie("chosenRating", rating, 365);
+  }
+  
+  // Function to get the chosen rating from the cookie
+  function getChosenRating() {
+	return getCookie("chosenRating");
+  }
+  
   function checkUserStatus() {
 	var firstTimePlayerCookie = getCookie("firstTimePlayer");
 	var gameCounterCookie = getCookie("gameCounter");
@@ -1017,21 +1052,25 @@ function setCookie(name, value, days) {
 	  }
 	}
   
-
-
+	var chosenRatingCookie = getChosenRating();
+	if (chosenRatingCookie !== null) {
+	  // Set the chosen rating
+	  var ratingInputs = document.querySelectorAll('input[name="star-radio"]');
+	  ratingInputs.forEach(function(input) {
+		if (input.value === chosenRatingCookie) {
+		  input.checked = true;
+		}
+	  });
+	}
+  
 	var userStatus = checkUserStatus();
 	if (userStatus === "newPlayer") {
 	  showPopup();
-	} else if (userStatus === "returningPlayer") {
-	  showLevel();
 	}
 	
 	applySfxSettings();
   }
   
-  
-  // Call the initializeToggleStates function when the page is loaded
-
   function applySfxSettings() {
 	var toggleButton = document.getElementById("toggleSfx");
 	var audioElements = document.querySelectorAll("audio");
@@ -1052,20 +1091,21 @@ function setCookie(name, value, days) {
 	  });
 	}
   }
+  
+  function getGameCounter() {
+	var gameCounterCookie = getCookie("gameCounter");
+	
+	if (gameCounterCookie !== null) {
+	  return parseInt(gameCounterCookie, 10);
+	}
+	
+	return 0; // Default value if the cookie is not found
+  }
+  
+  function animateLogo() {
+	var titleElement = document.getElementById('title');
+	titleElement.classList.add('logo-animation');
+  }
 
 
-	// Function to get the value of the game counter from the cookie
-	function getGameCounter() {
-		var gameCounterCookie = getCookie("gameCounter");
-		
-		if (gameCounterCookie !== null) {
-		  return parseInt(gameCounterCookie, 10);
-		}
-		
-		return 0; // Default value if the cookie is not found
-	  }
-
-	  function animateLogo() {
-		var titleElement = document.getElementById('title');
-		titleElement.classList.add('logo-animation');
-	  }
+  
