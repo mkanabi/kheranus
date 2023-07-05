@@ -1,0 +1,40 @@
+{
+  "background_color": "#00111e",
+  "description": "بزانە کوردییەکەت چەند باشە لەڕێگەی ئەم یارییە",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "وشەساز",
+  "orientation": "portrait",
+  "scope": "https://kanabi.me/wishasaz",
+  "short_name": "وشەساز",
+  "start_url": "https://kanabi.me/wishasaz",
+  "theme_color": "#ffffff",
+  "categories": [
+    "entertainment",
+    "games",
+    "kids"
+  ],
+  "screenshots": [],
+  "icons": [
+    {
+      "src": "img/tit.png",
+      "type": "image/png",
+      "sizes": "126x126"
+    },
+    {
+      "src": "img/4.png",
+      "type": "image/png",
+      "sizes": "598x598"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "main",
+      "url": "https://kanabi.me/wishasaz/img/tit.png",
+      "description": ""
+    }
+  ],
+  "iarc_rating_id": "ANY",
+  "prefer_related_applications": false,
+  "lang": "ku"
+}
