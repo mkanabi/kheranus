@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>خێرانووس</title> </title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="navbar" id="overlay">
+    <div class="logo">
+      <svg viewBox="0 0 1320 300">
+        <text x="50%" y="50%" dy=".30em" text-anchor="middle">
+          خـــێـرانــووـــس
+        </text>
+      </svg>
+      <a href="#"></a>
+    </div>
+
+
+    <div class="dropdown">
+      <button class="dropbtn">&#9776;</button>
+      <div class="dropdown-content">
+        <a href="#" onclick="openPopup()">دەربارە</a>
+        <a href="#" onclick="openContact()">پەیوەندی</a>
+        <a href="#" onclick="openMenu()">شیعر هەڵبژێرە</a>
+
+      </div>
+    </div>
+
+  </div>
+  <div class="spinnerContainer" id="loading">
+    <div class="spinner"></div>
+    <div class="loader">
+      <p> وادێ </p>
+      <div class="words">
+        <span class="word">شیعر</span>
+        <span class="word">ئەدەب</span>
+        <span class="word">کوردی</span>
+        <span class="word">جوانی</span>
+        <span class="word">شیعر</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game" id="overlay2">
+  
+    <div class="wrapper">
+      <input type="text" class="input-field">
+      <div class="content-box">
+        <div class="typing-text">
+          <p></p>
+        </div>
+        <div class="content">
+          <div class="assosiative-text">
+            <p id="authorElement"></p>
+          </div>
+          <button onclick="RefreshParagraph()"> شیعرێکی دیکە</button>
+        </div>
+      </div>
+    </div>
+    <div class="resultcotainer">
+      <ul class="result-details">
+        <li class="time">
+          <p>کاتی ماوە :</p>
+          <span><b>60</b>چرکە </span>
+        </li>
+        <li class="mistake">
+          <p>هەڵەکان:</p>
+          <span>0</span>
+        </li>
+        <li class="wpm">
+          <p title="وشە لە خولەکێکدا">و.ل.خ: </p>
+          <span> 0</span>
+        </li>
+        <li class="cpm">
+          <p title="پیت لە خولەکێکدا ">پ.ل.خ:</p>
+          <span>0</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="keyboard">
+      <div class="keyboard-row">
+  
+          <!-- First row -->
+          <div class="key">
+              <span><span class="top-letters">‌‌‌‌</span><br/></span>
+          </div>
+         
+          <div class="key">
+              <span><span class="top-letters">!</span><br/>١</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">@</span><br/>٢</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">#</span><br/>٣</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">$</span><br/>٤</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">٪</span><br/>٥</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">^</span><br/>٦</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">&</span><br/>٧</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">*</span><br/>٨</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>٩</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>٠</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">_</span><br/>-</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">+</span><br/>=</span>
+          </div>
+      </div>
+  
+      <div class="keyboard-row">
+  
+          <!-- Second row -->
+          <div class="key">
+              <span><span class="top-letters">َ`</span><br/>ق</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">وو</span><br/>و</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ە</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">ڕ</span><br/>ر</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ت</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">ێ</span><br/>ی</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ئ</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">ع</span><br/>ح</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ۆ</span>
+          </div>
+          <div class="key">
+            <span><span class="top-letters">پ</span><br/></span>
+        </div>
+        
+        <div class="key">
+          <span><span class="top-letters">[</span><br/></span>
+      </div>
+
+          
+      </div>
+  
+      <div class="keyboard-row">
+  
+          <!-- Third row -->
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ا</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">ش</span><br/>س</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>د</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ف</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">غ</span><br/>گ</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">‌‌‌‌</span><br/>هـ</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ژ</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ک</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">ڵ</span><br/>ل</span>
+          </div>
+          <div class="key"><span><span class="top-letters">:<br/>؛</span></div>
+          <div class="key"><span><span class="top-letters">"<br/>\'</span></div>
+      </div>
+  
+      <div class="keyboard-row">
+        
+  
+          <!-- Fourth row -->
+          <div class="key double-size"><span id="shift">Shift</span></div>
+          <div class="key"><span>
+              <span class="top-letters"></span><br/>ز</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>خ</span>
+          </div>
+          <div class="key">
+            <span><span class="top-letters">چ</span><br/>ج</span>
+        </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ڤ</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ب</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters"></span><br/>ن</span>
+          </div>
+          <div class="key">
+              <span><span class="top-letters">ـ</span><br/>م</span>
+          </div>
+          <div class="key"><br/>،</div>
+          <div class="key"><br/>.</div>
+          <div class="key">؟<br/></div>
+          <div class="key double-size"><span  id="shift2">Shift</span></div>
+      </div>
+  
+      <div class="keyboard-row bottom-row">
+  
+          <!-- Bottom row -->
+          <div class="key disabled"></div> 
+          <div class="key disabled"></div> 
+          <div class="key spacebar"></div>
+          <div class="key disabled"></div> 
+          <div class="key disabled"></div>
+
+  
+      </div>
+            </div>
+
+
+
+ 
+
+
+            
+
+            <div id="container">
+              <span id="text1"></span>
+              <span id="text2"></span>
+            </div>
+
+
+
+</div>
+</div>
+
+
+
+
+
+
+  <div id="popup" class="popup">
+    <span class="popup-close" onclick="closePopup()">&times;</span>
+    <h3>دەربارە</h3>
+    <p>یاری خێرانووس، بە مەبەستی مەشقکردن لەسەر تەختەکلیلی زمانی کوردی و ئاشنابوون بە ئەدەبیاتی کوردی پەرەپێدراوە، وە هەروەها دەتوانی خێراییت لە نووسینی کوردی تاقیبکەیتەوە و لەگەڵ هاوڕێیانت بەرەنگاری و کێبڕکێ بکەن، زیاتر لە ٨٧٠٠ شیعر لەخۆ دەگرێت، سەرچاوەی داتای دیجتاڵی شیعرەکان دەگەڕێتەوە بۆ ئاڵەکۆک بەڵام لەلایەن بەرەپێدەری ئەم یارییەوە کاری چاک سازی و پاک کردنەوەی داتاکەی بۆ کراوە لە نووسینی عەرەبی و ئینگلیزی و خەوش پاک کراوەتەوە، دەکرێت لەبەر فراوانی سەرچاوەکان هێشتا هەڵەی تێدا بێت بۆیە تکایە ئاگادارمان بکەنەوە لە هەر هەڵەیەک کە بەر چاوتان دەکەوێت
+    </p>
+      </div>
+  <div id="contact" class="contact">
+    <span class="contact-close" onclick="closeContact()">&times;</span>
+    <h3>پەیوەندی</h3>
+    <p>بۆ هەر ڕەخنە یا پێشنیارێک دەتوانن پەیوەندی بکەن بە بەرەپێدەری ئەم بەرهەمە لەم ڕێگایانای خوارەوە</p>
+    <a href="https://kanabi.me">kanabi.me</a>
+      <a href="mailto:ouremail@gmail.com">mkanabi@protonmail.com</a>
+  </div>
+
+  <div id="menu" class="menu">
+    <span class="menu-close" onclick="closeMenu()">&times;</span>
+    <h3>كۆکراوەی شیعرەکان</h3>
+    <div class="grid-container">
+      <form id="poetChoice_form">
+        <label for="poetChoice">ناوی شاعیر</label>
+        <select id="poetChoice" onchange="updateSecondChoices()">
+          <option value="">هەڵبژێرە</option>
+          <!-- Add the poets dynamically -->
+        </select>
+      </form>
+  
+      <form id="bookChoice_form">
+        <label for="bookChoice">ناوی بەرهەم</label>
+        <select id="bookChoice" onchange="updateThirdChoices()">
+          <option value="">هەڵبژێرە</option>
+          <!-- Options for books will be populated dynamically -->
+        </select>
+      </form>
+  
+      <form id="poemChoice_form">
+        <label for="poemChoice">شیعر</label>
+        <select id="poemChoice">
+          <option value="">هەڵبژێرە</option>
+          <!-- Options for poems will be populated dynamically -->
+        </select>
+      </form>
+    </div>
+    <button onclick="closeMenu()" id="updateParagraph">بەردەوام بە</button>
+  </div>
+
+ 
+  <div id="word-container">
+    <span id="text1"></span>
+    <span id="text2"></span>
+  </div>
+
+  
+    <script src="js/paragraphs.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/output.js"></script>
+
+  
+  </body>
+  </html>
