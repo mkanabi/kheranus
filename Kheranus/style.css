@@ -22,6 +22,30 @@ body{
 	height: 100vh;
 }
 
+@media (min-width: 769px) {
+  #mobileMessage {
+    display: none;
+  }
+}
+
+/* Show mobile message on screens up to 768px wide */
+@media (max-width: 768px) {
+  body > *:not(#mobileMessage) {
+    display: none;
+  }
+  
+  #mobileMessage {
+    display: block;
+  }
+}
+.mobile-image {
+  max-width: 100%; /* Ensure the image doesn't exceed the container's width */
+  height: auto; /* Maintain the aspect ratio */
+  display: block; /* Remove any inline spacing */
+  margin: 0 auto; /* Center the image horizontally */
+  max-height: 150px; /* Set a maximum height for the image (adjust as needed) */
+}
+
 
 #word-container {
   position: absolute;
