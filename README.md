@@ -58,7 +58,7 @@ The offline cache (service worker) only turns on over HTTPS, so it stays out of 
 | Where | Address | How it updates |
 | --- | --- | --- |
 | Firebase Hosting (main) | <https://kheranus.web.app> | Run `firebase deploy --only hosting` |
-| GitHub Pages (mirror) | <https://mkanabi.github.io> | Automatically on every push to `main` |
+| GitHub Pages (mirror) | <https://mkanabi.github.io/kheranus/> | Automatically on every push to `main` |
 
 When you change any file the game caches, raise `CACHE_VERSION` in [sw.js](sw.js) so returning players get the new version.
 
