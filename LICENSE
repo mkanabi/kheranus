@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license covers the code and the poem collection (data/ and شیعرەکان/).
-
-The poems come from the Allekok (ئاڵەکۆک) collection,
-https://github.com/allekok/allekok-poems, whose license gives everyone the
-right to use, read, copy, modify and publish its texts without any condition.
-
-Not covered by this license: the IRAN Bold font in fonts/, which is
-© fontiran.com.
