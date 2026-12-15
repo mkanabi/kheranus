@@ -98,9 +98,10 @@ icons/, fonts/     App icons and the IRAN Bold font
 firebase.json      Firebase Hosting settings
 ```
 
-## Credits
+## License and credits
 
-- The digital poem collection comes from **ئاڵەکۆک (Alekok)**, cleaned up and corrected for this game. If you find a mistake in a poem, please [get in touch](mailto:mkanabi@protonmail.com).
-- **Font:** *IRAN Bold* is © fontiran.com.
+- **Code and poems:** [MIT License](LICENSE).
+- **Poems:** from the [Allekok (ئاڵەکۆک)](https://github.com/allekok/allekok-poems) collection, cleaned up and corrected for this game. Allekok's own license lets everyone use, copy, modify and publish its texts without any condition. If you find a mistake in a poem, please [get in touch](mailto:mkanabi@protonmail.com).
+- **Font:** *IRAN Bold* is © fontiran.com and is not covered by this repository's license.
 
 Made by Mohammed Kanabi.

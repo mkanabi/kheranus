@@ -8,6 +8,7 @@
       "**/node_modules/**",
       "README.md",
       "CHANGELOG.md",
+      "LICENSE",
       "_config.yml",
       "Kheranus.code-workspace",
       "img/readme/**",
