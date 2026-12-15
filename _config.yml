@@ -1,0 +1,12 @@
+# GitHub Pages (Jekyll) settings.
+# The raw poem corpus, the build tools and the project docs are kept in the
+# repo but not published: the game only reads data/ (built by tools/build-data.mjs).
+exclude:
+  - شیعرەکان
+  - tools
+  - Kheranus.code-workspace
+  - .vscode
+  - README.md
+  - CHANGELOG.md
+  - img/readme
+  - firebase.json

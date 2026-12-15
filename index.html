@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>خێرانووس</title>
+  <meta name="description" content="یاری خێرانووس: مەشقی نووسینی کوردی لەسەر تەختەکلیل لەگەڵ زیاتر لە ٨٧٠٠ شیعری کوردی.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe8">
+  <!-- Apply a saved light/dark choice before the first paint (no flash). -->
+  <script>
+    try {
+      var t = localStorage.getItem("kheranus.theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="خێرانووس">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="data/index.json" as="fetch" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f7f80'/%3E%3Cg transform='translate(10.54 5.00) scale(0.1560)' fill='%23fff'%3E%3Cpath d='M29.5 20C29.5 20 44.58 40.92 50 48.5C55.42 56.08 59.23 61.42 62 65.5C64.77 69.58 65.43 70.42 66.6 73C67.77 75.58 68.7 78.33 69 81C69.3 83.67 68.93 86.63 68.4 89C67.87 91.37 66.78 93.28 65.8 95.2C64.82 97.12 62.5 100.5 62.5 100.5C62.5 100.5 60.75 97.35 59.6 95.6C58.45 93.85 57.37 91.83 55.6 90C53.83 88.17 51.52 86.03 49 84.6C46.48 83.17 43.25 82.03 40.5 81.4C37.75 80.77 35.25 80.6 32.5 80.8C29.75 81 26.58 81.53 24 82.6C21.42 83.67 19.07 85.37 17 87.2C14.93 89.03 13.08 91.25 11.6 93.6C10.12 95.95 8.88 98.57 8.1 101.3C7.32 104.03 6.87 107.15 6.9 110C6.93 112.85 7.45 115.8 8.3 118.4C9.15 121 10.38 123.48 12 125.6C13.62 127.72 15.67 129.55 18 131.1C20.33 132.65 23 133.95 26 134.9C29 135.85 32.58 136.38 36 136.8C39.42 137.22 42.67 137.27 46.5 137.4C50.33 137.53 59 137.6 59 137.6C59 137.6 52.75 139.32 49 139.8C45.25 140.28 40.25 140.57 36.5 140.5C32.75 140.43 29.58 140.12 26.5 139.4C23.42 138.68 20.58 137.65 18 136.2C15.42 134.75 13.03 132.87 11 130.7C8.97 128.53 7.25 125.92 5.8 123.2C4.35 120.48 3.15 117.43 2.3 114.4C1.45 111.37 0.88 108.13 0.7 105C0.52 101.87 0.68 98.6 1.2 95.6C1.72 92.6 2.65 89.67 3.8 87C4.95 84.33 6.4 81.83 8.1 79.6C9.8 77.37 11.85 75.35 14 73.6C16.15 71.85 18.42 70.32 21 69.1C23.58 67.88 26.25 66.9 29.5 66.3C32.75 65.7 40.5 65.5 40.5 65.5C40.5 65.5 20.5 35.5 20.5 35.5C20.5 35.5 29.5 20 29.5 20Z'/%3E%3Ccircle cx='43.8' cy='7.5' r='6.9'/%3E%3C/g%3E%3C/svg%3E">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Icons used by the buttons below -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M7.5 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2.5 2M9.5 2.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 70 141"><path d="M29.5 20C29.5 20 44.58 40.92 50 48.5C55.42 56.08 59.23 61.42 62 65.5C64.77 69.58 65.43 70.42 66.6 73C67.77 75.58 68.7 78.33 69 81C69.3 83.67 68.93 86.63 68.4 89C67.87 91.37 66.78 93.28 65.8 95.2C64.82 97.12 62.5 100.5 62.5 100.5C62.5 100.5 60.75 97.35 59.6 95.6C58.45 93.85 57.37 91.83 55.6 90C53.83 88.17 51.52 86.03 49 84.6C46.48 83.17 43.25 82.03 40.5 81.4C37.75 80.77 35.25 80.6 32.5 80.8C29.75 81 26.58 81.53 24 82.6C21.42 83.67 19.07 85.37 17 87.2C14.93 89.03 13.08 91.25 11.6 93.6C10.12 95.95 8.88 98.57 8.1 101.3C7.32 104.03 6.87 107.15 6.9 110C6.93 112.85 7.45 115.8 8.3 118.4C9.15 121 10.38 123.48 12 125.6C13.62 127.72 15.67 129.55 18 131.1C20.33 132.65 23 133.95 26 134.9C29 135.85 32.58 136.38 36 136.8C39.42 137.22 42.67 137.27 46.5 137.4C50.33 137.53 59 137.6 59 137.6C59 137.6 52.75 139.32 49 139.8C45.25 140.28 40.25 140.57 36.5 140.5C32.75 140.43 29.58 140.12 26.5 139.4C23.42 138.68 20.58 137.65 18 136.2C15.42 134.75 13.03 132.87 11 130.7C8.97 128.53 7.25 125.92 5.8 123.2C4.35 120.48 3.15 117.43 2.3 114.4C1.45 111.37 0.88 108.13 0.7 105C0.52 101.87 0.68 98.6 1.2 95.6C1.72 92.6 2.65 89.67 3.8 87C4.95 84.33 6.4 81.83 8.1 79.6C9.8 77.37 11.85 75.35 14 73.6C16.15 71.85 18.42 70.32 21 69.1C23.58 67.88 26.25 66.9 29.5 66.3C32.75 65.7 40.5 65.5 40.5 65.5C40.5 65.5 20.5 35.5 20.5 35.5C20.5 35.5 29.5 20 29.5 20Z" fill="currentColor"/><circle cx="43.8" cy="7.5" r="6.9" fill="currentColor"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="logo"><use href="#i-logo"/></svg></span>
+      <span class="brand-name">خێرانووس</span>
+    </div>
+    <nav class="actions" aria-label="لیست">
+      <button type="button" class="btn btn-soft" data-open="menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>شیعر هەڵبژێرە</span>
+      </button>
+      <button type="button" class="icon-btn" id="installBtn" aria-label="دامەزراندن وەک ئەپ" title="دامەزراندن وەک ئەپ" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-install"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="ڕووکار">
+        <svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg>
+      </button>
+      <button type="button" class="icon-btn" data-open="popup" aria-label="دەربارە" title="دەربارە">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      </button>
+      <button type="button" class="icon-btn" data-open="contact" aria-label="پەیوەندی" title="پەیوەندی">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="game">
+    <section class="card poem-card" aria-label="شیعر">
+      <div class="timebar" aria-hidden="true"><span id="timeBar"></span></div>
+      <div class="poem-head">
+        <div class="poem-meta" id="poemMeta">
+          <h1 id="poemTitle">&nbsp;</h1>
+          <p id="authorElement">&nbsp;</p>
+          <!-- The full title and author, shown when the lines above are cut off. -->
+          <div class="meta-full" id="metaFull" role="tooltip"><b></b><span></span></div>
+        </div>
+        <div class="poem-tools">
+          <label class="mode-chip" title="جۆری یاری">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <select id="modeChoice" aria-label="جۆری یاری">
+              <option value="15">١٥ چرکە</option>
+              <option value="30">٣٠ چرکە</option>
+              <option value="60">١ خولەک</option>
+              <option value="120">٢ خولەک</option>
+              <option value="0">ئازاد</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost" id="newPoem">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>شیعرێکی دیکە</span>
+          </button>
+        </div>
+      </div>
+      <div class="typing-wrap">
+        <div class="typing-text">
+          <p></p>
+        </div>
+        <!-- Shown while the poem goes on below what is visible. -->
+        <button type="button" class="scroll-hint" id="scrollHint" aria-label="بەشی زیاتری شیعرەکە" title="بەشی زیاتری شیعرەکە" hidden>
+          <span>زیاتر</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <input type="text" class="input-field" id="typingInput" aria-label="نووسین" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+      <button type="button" class="tap-start" id="tapStart">
+        <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg><span>بۆ نووسین دەست لێرە بدە</span>
+      </button>
+    </section>
+
+    <section class="stats" aria-label="ئەنجام">
+      <div class="stat stat-time">
+        <span class="stat-label" id="statTimeLabel">کاتی ماوە</span>
+        <span class="stat-value"><b id="statTime" dir="ltr">٦٠</b><small id="statTimeUnit">چرکە</small></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label" title="وشە لە خولەکێکدا">و.ل.خ</span>
+        <span class="stat-value"><b id="statWpm">0</b></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label" title="پیت لە خولەکێکدا">پ.ل.خ</span>
+        <span class="stat-value"><b id="statCpm">0</b></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">وردی</span>
+        <span class="stat-value"><b id="statAccuracy">100</b><small>٪</small></span>
+      </div>
+      <div class="stat stat-mistakes">
+        <span class="stat-label">هەڵەکان</span>
+        <span class="stat-value"><b id="statMistakes">0</b></span>
+      </div>
+    </section>
+
+    <!-- Keys are built by js/app.js from its LAYOUT table. -->
+    <div class="keyboard" aria-hidden="true"></div>
+  </main>
+
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div id="popup" class="modal" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <button type="button" class="icon-btn modal-close" data-close aria-label="داخستن"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="popup-title">دەربارە</h2>
+    <p>یاری خێرانووس، بە مەبەستی مەشقکردن لەسەر تەختەکلیلی زمانی کوردی و ئاشنابوون بە ئەدەبیاتی کوردی پەرەپێدراوە، وە هەروەها دەتوانی خێراییت لە نووسینی کوردی تاقیبکەیتەوە و لەگەڵ هاوڕێیانت بەرەنگاری و کێبڕکێ بکەن، زیاتر لە ٨٧٠٠ شیعر لەخۆ دەگرێت، سەرچاوەی داتای دیجتاڵی شیعرەکان دەگەڕێتەوە بۆ ئاڵەکۆک بەڵام لەلایەن بەرەپێدەری ئەم یارییەوە کاری چاک سازی و پاک کردنەوەی داتاکەی بۆ کراوە لە نووسینی عەرەبی و ئینگلیزی و خەوش پاک کراوەتەوە، دەکرێت لەبەر فراوانی سەرچاوەکان هێشتا هەڵەی تێدا بێت بۆیە تکایە ئاگادارمان بکەنەوە لە هەر هەڵەیەک کە بەر چاوتان دەکەوێت</p>
+    <p class="note">ئەگەر تەختەکلیلی کوردیت لەسەر ئامێرەکەت نییە، کێشە نییە: یارییەکە خۆی پیتی ئینگلیزی دەگۆڕێت بۆ پیتی کوردی هەمان دوگمە. لەسەر مۆبایلیش دەتوانیت بە تەختەکلیلی کوردیی مۆبایلەکەت یاری بکەیت.</p>
+    <p class="version">وەشانی ٢٫٠</p>
+  </div>
+
+  <div id="contact" class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <button type="button" class="icon-btn modal-close" data-close aria-label="داخستن"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="contact-title">پەیوەندی</h2>
+    <p>بۆ هەر ڕەخنە یا پێشنیارێک دەتوانن پەیوەندی بکەن بە بەرەپێدەری ئەم بەرهەمە لەم ڕێگایەی خوارەوە</p>
+    <div class="link-list">
+      <a href="mailto:mkanabi@protonmail.com" dir="ltr">mkanabi@protonmail.com</a>
+    </div>
+  </div>
+
+  <div id="menu" class="modal" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <button type="button" class="icon-btn modal-close" data-close aria-label="داخستن"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="menu-title">كۆکراوەی شیعرەکان</h2>
+    <div class="choices">
+      <label class="choice">
+        <span>ناوی شاعیر</span>
+        <select id="poetChoice">
+          <option value="">هەڵبژێرە</option>
+        </select>
+      </label>
+      <label class="choice">
+        <span>ناوی بەرهەم</span>
+        <select id="bookChoice" disabled>
+          <option value="">هەڵبژێرە</option>
+        </select>
+      </label>
+      <label class="choice">
+        <span>شیعر</span>
+        <select id="poemChoice" disabled>
+          <option value="">هەڵبژێرە</option>
+        </select>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="loadChoice">بەردەوام بە</button>
+    </div>
+  </div>
+
+  <div id="results" class="modal modal-small results" role="dialog" aria-modal="true" aria-labelledby="results-title">
+    <button type="button" class="icon-btn modal-close" data-close aria-label="داخستن"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="results-title">ئەنجام</h2>
+    <p class="results-mode" data-result="mode"></p>
+    <p class="record" hidden>ڕیکۆردی نوێ!</p>
+    <div class="results-hero">
+      <b data-result="wpm">0</b>
+      <span>وشە لە خولەکێکدا</span>
+    </div>
+    <ul class="results-grid">
+      <li><span>پ.ل.خ</span><b data-result="cpm">0</b></li>
+      <li><span>وردی</span><b><bdi data-result="accuracy">0</bdi>٪</b></li>
+      <li><span>هەڵەکان</span><b data-result="mistakes">0</b></li>
+      <li><span>کات</span><b dir="ltr" data-result="time">0</b></li>
+      <li><span>پیتی ڕاست</span><b data-result="chars">0</b></li>
+      <li><span>باشترین</span><b data-result="best">0</b></li>
+    </ul>
+    <div class="modal-actions results-actions">
+      <button type="button" class="btn btn-primary" id="retryPoem">دووبارە</button>
+      <button type="button" class="btn btn-ghost" id="nextPoem">شیعرێکی دیکە</button>
+    </div>
+  </div>
+
+  <div id="install" class="modal modal-small install" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <button type="button" class="icon-btn modal-close" data-close aria-label="داخستن"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <img class="install-icon" src="icons/icon-192.png" alt="" width="72" height="72">
+    <h2 id="install-title">خێرانووس وەک ئەپ دابمەزرێنە</h2>
+    <p>خێرانووس بخەرە سەر شاشەی سەرەکی مۆبایلەکەت بۆ ئەوەی وەک ئەپێک بە خێرایی بیکەیتەوە و بەبێ ئینتەرنێتیش ئەو شیعرانەی خوێندووتنەتەوە یاری پێ بکەیت.</p>
+    <div class="install-native">
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="installAccept">دامەزراندن</button>
+        <button type="button" class="btn btn-ghost" data-close>دواتر</button>
+      </div>
+    </div>
+    <div class="install-ios">
+      <ol class="install-steps">
+        <li>لە شریتی خوارەوەی Safari دوگمەی هاوبەشکردن دابگرە
+          <svg class="ios-share" viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>
+        </li>
+        <li><bdi dir="ltr">Add to Home Screen</bdi> هەڵبژێرە</li>
+        <li><bdi dir="ltr">Add</bdi> دابگرە</li>
+      </ol>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close>تێگەیشتم</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="word-container" aria-hidden="true"></div>
+
+
+</body>
+</html>

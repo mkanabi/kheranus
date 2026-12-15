@@ -1,0 +1,582 @@
+[
+ {
+  "name": "ئاپۆ",
+  "file": "p003.json",
+  "count": 3
+ },
+ {
+  "name": "ئاغا عینایەت",
+  "file": "p001.json",
+  "count": 6
+ },
+ {
+  "name": "ئاوات",
+  "file": "p002.json",
+  "count": 247
+ },
+ {
+  "name": "ئەحمەد شاڵی",
+  "file": "p005.json",
+  "count": 59
+ },
+ {
+  "name": "ئەحمەد موختار جاف",
+  "file": "p006.json",
+  "count": 103
+ },
+ {
+  "name": "ئەحمەد هەردی",
+  "file": "p007.json",
+  "count": 22
+ },
+ {
+  "name": "ئەحمەدی خانی",
+  "file": "p008.json",
+  "count": 58
+ },
+ {
+  "name": "ئەخۆل",
+  "file": "p009.json",
+  "count": 110
+ },
+ {
+  "name": "ئەدیب",
+  "file": "p010.json",
+  "count": 11
+ },
+ {
+  "name": "ئەمین",
+  "file": "p011.json",
+  "count": 1
+ },
+ {
+  "name": "ئێقباڵ محەمەدی",
+  "file": "p004.json",
+  "count": 11
+ },
+ {
+  "name": "بابە",
+  "file": "p012.json",
+  "count": 55
+ },
+ {
+  "name": "بڕوا کارساز",
+  "file": "p013.json",
+  "count": 1
+ },
+ {
+  "name": "بەختیار زێوەر",
+  "file": "p017.json",
+  "count": 90
+ },
+ {
+  "name": "بەختیار عەلی",
+  "file": "p018.json",
+  "count": 8
+ },
+ {
+  "name": "بەڵێن",
+  "file": "p019.json",
+  "count": 2
+ },
+ {
+  "name": "بەیت",
+  "file": "p020.json",
+  "count": 8
+ },
+ {
+  "name": "بێبەش",
+  "file": "p014.json",
+  "count": 2
+ },
+ {
+  "name": "بێخود",
+  "file": "p015.json",
+  "count": 74
+ },
+ {
+  "name": "بێسارانی",
+  "file": "p016.json",
+  "count": 295
+ },
+ {
+  "name": "پەرویز جیهانی",
+  "file": "p111.json",
+  "count": 3
+ },
+ {
+  "name": "پیر عابدینی جاف",
+  "file": "p109.json",
+  "count": 15
+ },
+ {
+  "name": "پیرەمێرد",
+  "file": "p110.json",
+  "count": 217
+ },
+ {
+  "name": "تاهیر بەگی جاف",
+  "file": "p021.json",
+  "count": 24
+ },
+ {
+  "name": "تورکەمیر",
+  "file": "p022.json",
+  "count": 10
+ },
+ {
+  "name": "جگەرخوێن",
+  "file": "p023.json",
+  "count": 10
+ },
+ {
+  "name": "جەفایی",
+  "file": "p024.json",
+  "count": 69
+ },
+ {
+  "name": "جەلال مەلەکشا",
+  "file": "p025.json",
+  "count": 19
+ },
+ {
+  "name": "جەهانئارا",
+  "file": "p026.json",
+  "count": 8
+ },
+ {
+  "name": "حاجی قادری کۆیی",
+  "file": "p027.json",
+  "count": 109
+ },
+ {
+  "name": "حافزی مەهابادی",
+  "file": "p028.json",
+  "count": 93
+ },
+ {
+  "name": "حەریق",
+  "file": "p031.json",
+  "count": 64
+ },
+ {
+  "name": "حەفید",
+  "file": "p032.json",
+  "count": 23
+ },
+ {
+  "name": "حەمدی",
+  "file": "p033.json",
+  "count": 356
+ },
+ {
+  "name": "حەمەعەلی مەدهۆش",
+  "file": "p034.json",
+  "count": 58
+ },
+ {
+  "name": "حوسێن فەللاح‌پور",
+  "file": "p029.json",
+  "count": 7
+ },
+ {
+  "name": "حیلمی کاکەیی",
+  "file": "p030.json",
+  "count": 147
+ },
+ {
+  "name": "خانای قوبادی",
+  "file": "p035.json",
+  "count": 1
+ },
+ {
+  "name": "خەمۆ",
+  "file": "p037.json",
+  "count": 6
+ },
+ {
+  "name": "خۆشناو",
+  "file": "p036.json",
+  "count": 178
+ },
+ {
+  "name": "دڵدار",
+  "file": "p038.json",
+  "count": 32
+ },
+ {
+  "name": "زامدار",
+  "file": "p039.json",
+  "count": 10
+ },
+ {
+  "name": "زێوەر",
+  "file": "p040.json",
+  "count": 81
+ },
+ {
+  "name": "ڕاوچی",
+  "file": "p112.json",
+  "count": 1
+ },
+ {
+  "name": "ژیار",
+  "file": "p113.json",
+  "count": 34
+ },
+ {
+  "name": "ژیلا حسەینی",
+  "file": "p114.json",
+  "count": 44
+ },
+ {
+  "name": "سابیر ڕازی",
+  "file": "p041.json",
+  "count": 309
+ },
+ {
+  "name": "سابیری",
+  "file": "p042.json",
+  "count": 156
+ },
+ {
+  "name": "سافیی هیرانی",
+  "file": "p043.json",
+  "count": 56
+ },
+ {
+  "name": "سالم",
+  "file": "p044.json",
+  "count": 219
+ },
+ {
+  "name": "سامان سەنگاوی",
+  "file": "p045.json",
+  "count": 38
+ },
+ {
+  "name": "سەعدی عەباسی",
+  "file": "p047.json",
+  "count": 16
+ },
+ {
+  "name": "سەنار",
+  "file": "p048.json",
+  "count": 5
+ },
+ {
+  "name": "سەید محەممەد تاهیر هاشمی",
+  "file": "p049.json",
+  "count": 90
+ },
+ {
+  "name": "سەید یاقۆی ماییدەشت",
+  "file": "p050.json",
+  "count": 8
+ },
+ {
+  "name": "سەیفولقوزات",
+  "file": "p052.json",
+  "count": 30
+ },
+ {
+  "name": "سەیوان نیک پەی",
+  "file": "p053.json",
+  "count": 2
+ },
+ {
+  "name": "سوارە ئیلخانیزادە",
+  "file": "p046.json",
+  "count": 106
+ },
+ {
+  "name": "شاکە و خان مەنسوور",
+  "file": "p055.json",
+  "count": 16
+ },
+ {
+  "name": "شامی کرماشانی",
+  "file": "p054.json",
+  "count": 10
+ },
+ {
+  "name": "شاهۆ",
+  "file": "p056.json",
+  "count": 95
+ },
+ {
+  "name": "شەریف حوسێن پەناهی",
+  "file": "p064.json",
+  "count": 34
+ },
+ {
+  "name": "شوکری فەزڵی",
+  "file": "p057.json",
+  "count": 15
+ },
+ {
+  "name": "شێخ ئەحمەدی کۆر",
+  "file": "p058.json",
+  "count": 11
+ },
+ {
+  "name": "شێخ ڕەزای تاڵەبانی",
+  "file": "p062.json",
+  "count": 75
+ },
+ {
+  "name": "شێخ سەلام عازەبانی",
+  "file": "p059.json",
+  "count": 114
+ },
+ {
+  "name": "شێخ عەبدولڕەئوف نەقشبەندی",
+  "file": "p060.json",
+  "count": 1
+ },
+ {
+  "name": "شێخ محەممەدی حیلمی",
+  "file": "p061.json",
+  "count": 61
+ },
+ {
+  "name": "شێرکۆ بێکەس",
+  "file": "p063.json",
+  "count": 197
+ },
+ {
+  "name": "عارف عورفی",
+  "file": "p065.json",
+  "count": 111
+ },
+ {
+  "name": "عەباس حەقیقی",
+  "file": "p067.json",
+  "count": 36
+ },
+ {
+  "name": "عەبدوڵڵا پەشێو",
+  "file": "p068.json",
+  "count": 488
+ },
+ {
+  "name": "عەبدوڵڵا گۆران",
+  "file": "p069.json",
+  "count": 114
+ },
+ {
+  "name": "عێل بەگی جاف",
+  "file": "p066.json",
+  "count": 1
+ },
+ {
+  "name": "فایەق بێکەس",
+  "file": "p070.json",
+  "count": 59
+ },
+ {
+  "name": "فەقێ تەیران",
+  "file": "p071.json",
+  "count": 1
+ },
+ {
+  "name": "فەلاح وەیسی",
+  "file": "p072.json",
+  "count": 1
+ },
+ {
+  "name": "قانع",
+  "file": "p073.json",
+  "count": 113
+ },
+ {
+  "name": "کاکەی فەلاح",
+  "file": "p116.json",
+  "count": 127
+ },
+ {
+  "name": "کامەران موکری",
+  "file": "p115.json",
+  "count": 140
+ },
+ {
+  "name": "کەمالی",
+  "file": "p117.json",
+  "count": 212
+ },
+ {
+  "name": "کەماڵ ڕەحمانی زەنگیاوەیی",
+  "file": "p118.json",
+  "count": 61
+ },
+ {
+  "name": "لەتیف هەڵمەت",
+  "file": "p075.json",
+  "count": 1
+ },
+ {
+  "name": "لوتفی",
+  "file": "p074.json",
+  "count": 207
+ },
+ {
+  "name": "مارف ئاغایی",
+  "file": "p076.json",
+  "count": 97
+ },
+ {
+  "name": "ماشاڵڵا کەمانگەر",
+  "file": "p077.json",
+  "count": 5
+ },
+ {
+  "name": "محەمەدسەدیق مەحموودی",
+  "file": "p078.json",
+  "count": 35
+ },
+ {
+  "name": "مستەفا بەگی کوردی",
+  "file": "p079.json",
+  "count": 67
+ },
+ {
+  "name": "مستەفا شەوقی",
+  "file": "p080.json",
+  "count": 8
+ },
+ {
+  "name": "مەجنوون",
+  "file": "p084.json",
+  "count": 1
+ },
+ {
+  "name": "مەحوی",
+  "file": "p085.json",
+  "count": 156
+ },
+ {
+  "name": "مەزڵووم",
+  "file": "p086.json",
+  "count": 69
+ },
+ {
+  "name": "مەستوورەی ئەردەڵان",
+  "file": "p087.json",
+  "count": 12
+ },
+ {
+  "name": "مەلا حەسەنی جەوهەری",
+  "file": "p089.json",
+  "count": 30
+ },
+ {
+  "name": "مەلا حەسەنی دزڵی",
+  "file": "p090.json",
+  "count": 24
+ },
+ {
+  "name": "مەلا حوسێن فانی",
+  "file": "p088.json",
+  "count": 23
+ },
+ {
+  "name": "مەلا عەبدوڵڵا ئەفزاری",
+  "file": "p091.json",
+  "count": 9
+ },
+ {
+  "name": "مەلا مارف کۆکەیی",
+  "file": "p092.json",
+  "count": 21
+ },
+ {
+  "name": "مەلا مەحموودی بایەزیدی",
+  "file": "p093.json",
+  "count": 33
+ },
+ {
+  "name": "مەلای جزیری",
+  "file": "p094.json",
+  "count": 58
+ },
+ {
+  "name": "مەلای جەباری",
+  "file": "p095.json",
+  "count": 27
+ },
+ {
+  "name": "مەولەوی تاوەگۆزی",
+  "file": "p096.json",
+  "count": 314
+ },
+ {
+  "name": "موفتی پێنجوێنی",
+  "file": "p081.json",
+  "count": 103
+ },
+ {
+  "name": "میرزای لوڕستانی",
+  "file": "p082.json",
+  "count": 31
+ },
+ {
+  "name": "مینە جاف",
+  "file": "p083.json",
+  "count": 186
+ },
+ {
+  "name": "ناری",
+  "file": "p097.json",
+  "count": 94
+ },
+ {
+  "name": "ناسیح ڕەحیمی",
+  "file": "p098.json",
+  "count": 42
+ },
+ {
+  "name": "نالی",
+  "file": "p099.json",
+  "count": 100
+ },
+ {
+  "name": "نامی",
+  "file": "p100.json",
+  "count": 83
+ },
+ {
+  "name": "هەژار موکریانی",
+  "file": "p105.json",
+  "count": 409
+ },
+ {
+  "name": "هێدی",
+  "file": "p101.json",
+  "count": 31
+ },
+ {
+  "name": "هێمن",
+  "file": "p102.json",
+  "count": 126
+ },
+ {
+  "name": "هێمن تەنیا",
+  "file": "p103.json",
+  "count": 90
+ },
+ {
+  "name": "وەفایی",
+  "file": "p107.json",
+  "count": 120
+ },
+ {
+  "name": "وەلی دێوانە",
+  "file": "p108.json",
+  "count": 46
+ },
+ {
+  "name": "ویساڵی",
+  "file": "p106.json",
+  "count": 140
+ }
+]
